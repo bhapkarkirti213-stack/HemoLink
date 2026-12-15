@@ -1,0 +1,518 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>hemoLink — Every Drop Connects a Life</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'success': '#15803D',
+        'on-success': '#FFFFFF',
+        'warning': '#C2410C',
+        'on-warning': '#FFFFFF',
+        'critical': '#B91C1C',
+        'on-critical': '#FFFFFF',
+        'rose-tint': '#FFE9E6',
+        'light-primary': '#93000B',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#B91C1C',
+        'light-on-primary-container': '#FFFFFF',
+        'light-secondary': '#9F3F37',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#FFDAD6',
+        'light-on-secondary-container': '#410002',
+        'light-tertiary': '#00497F',
+        'light-on-tertiary': '#FFFFFF',
+        'light-tertiary-container': '#D2E4FF',
+        'light-on-tertiary-container': '#001C37',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FFDAD6',
+        'light-on-error-container': '#410002',
+        'light-background': '#FFF8F7',
+        'light-on-background': '#271816',
+        'light-surface': '#FFF8F7',
+        'light-surface-dim': '#F1D3D0',
+        'light-surface-bright': '#FFFFFF',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#FFF0EE',
+        'light-surface-container': '#FFE9E6',
+        'light-surface-container-high': '#FFE2DE',
+        'light-surface-container-highest': '#F9DCD8',
+        'light-on-surface': '#271816',
+        'light-surface-variant': '#FFDAD6',
+        'light-on-surface-variant': '#5B403D',
+        'light-outline': '#8F6F6C',
+        'light-outline-variant': '#E4BEB9',
+        'light-inverse-surface': '#3E2C2A',
+        'light-inverse-on-surface': '#FFEDEA',
+        'light-inverse-primary': '#FFB4AB',
+        'dark-primary': '#FFB4AB',
+        'dark-on-primary': '#690005',
+        'dark-primary-container': '#B91C1C',
+        'dark-on-primary-container': '#FFFFFF',
+        'dark-secondary': '#FFB4AB',
+        'dark-on-secondary': '#61110F',
+        'dark-secondary-container': '#802822',
+        'dark-on-secondary-container': '#FFDAD6',
+        'dark-tertiary': '#A0CAFF',
+        'dark-on-tertiary': '#003259',
+        'dark-tertiary-container': '#0061A6',
+        'dark-on-tertiary-container': '#D2E4FF',
+        'dark-error': '#FFB4AB',
+        'dark-on-error': '#690005',
+        'dark-error-container': '#93000A',
+        'dark-on-error-container': '#FFDAD6',
+        'dark-background': '#1E100E',
+        'dark-on-background': '#F9DCD8',
+        'dark-surface': '#1E100E',
+        'dark-surface-dim': '#180A09',
+        'dark-surface-bright': '#473532',
+        'dark-surface-container-lowest': '#180A09',
+        'dark-surface-container-low': '#271816',
+        'dark-surface-container': '#2C1C1A',
+        'dark-surface-container-high': '#372624',
+        'dark-surface-container-highest': '#43302E',
+        'dark-on-surface': '#F9DCD8',
+        'dark-surface-variant': '#5B403D',
+        'dark-on-surface-variant': '#E4BEB9',
+        'dark-outline': '#AB8985',
+        'dark-outline-variant': '#5B403D',
+        'dark-inverse-surface': '#F9DCD8',
+        'dark-inverse-on-surface': '#3E2C2A',
+        'dark-inverse-primary': '#B91C1C',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '10px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '64px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Alata"', 'sans-serif'],
+        'headline': ['"Alata"', 'sans-serif'],
+        'title': ['"Instrument Sans"', 'sans-serif'],
+        'body': ['"Instrument Sans"', 'sans-serif'],
+        'label': ['"Instrument Sans"', 'sans-serif'],
+        'mono': ['"Spline Sans Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['48px', { lineHeight: '56px', letterSpacing: '-0.5px', fontWeight: '400' }],
+        'display-lg-mobile': ['32px', { lineHeight: '40px', letterSpacing: '-0.25px', fontWeight: '400' }],
+        'headline-lg': ['32px', { lineHeight: '40px', letterSpacing: '-0.25px', fontWeight: '400' }],
+        'headline-md': ['24px', { lineHeight: '32px', letterSpacing: '0px', fontWeight: '400' }],
+        'title-lg': ['20px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '500' }],
+        'mono-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'surface-enter': '250ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Alata&amp;family=Instrument+Sans:wght@400;500;600;700&amp;family=Spline+Sans+Mono:wght@400;500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
+    [hidden] { display: none !important; }
+    @keyframes floatDrop { 0%, 100% { transform: translateY(0px); } 50% { transform: translateY(-6px); } }
+    @keyframes pulseBeat { 0%, 100% { transform: scale(1); } 25% { transform: scale(1.06); } 45% { transform: scale(1); } 65% { transform: scale(1.04); } }
+    .animate-drop { animation: floatDrop 3.2s ease-in-out infinite; }
+    .animate-beat { animation: pulseBeat 2.4s ease-in-out infinite; }
+  </style>
+</head>
+<body class="bg-light-surface dark:bg-dark-surface text-light-on-surface dark:text-dark-on-surface font-body min-h-[1024px] antialiased" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+  <!-- Sticky Glassmorphism Navigation Bar -->
+  <header class="sticky top-0 z-40 w-full bg-light-surface-container-lowest/85 dark:bg-dark-surface-container-low/85 backdrop-blur-md border-b border-light-outline-variant dark:border-dark-outline-variant">
+    <div class="max-w-7xl mx-auto px-6 h-16 flex items-center justify-between gap-4">
+      <a href="#top" class="flex items-center gap-2.5 shrink-0">
+        <span class="w-9 h-9 rounded-md bg-light-primary dark:bg-dark-primary-container text-light-on-primary flex items-center justify-center shadow-sm">
+          <span class="material-symbols-outlined text-title-lg" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">water_drop</span>
+        </span>
+        <div class="flex flex-col">
+          <span data-design-text-token="title-md" class="font-headline text-title-md text-light-on-surface dark:text-dark-on-surface leading-none">hemoLink</span>
+          <span data-design-text-token="label-sm" class="font-body text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Every Drop Connects a Life</span>
+        </div>
+      </a>
+
+      <nav aria-label="Primary Navigation" class="hidden xl:flex items-center gap-5">
+        <a href="#top" class="font-body text-label-lg text-light-primary dark:text-dark-primary">Home</a>
+        <a href="../blood360_find_blood_search_filter_results_page/code.html" class="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant hover:text-light-primary dark:hover:text-dark-primary transition-colors duration-state-change">Find Blood</a>
+        <a href="../blood360_find_donors_privacy_protected/code.html" class="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant hover:text-light-primary dark:hover:text-dark-primary transition-colors duration-state-change">Find Donors</a>
+        <a href="../blood360_nearby_blood_banks/code.html" class="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant hover:text-light-primary dark:hover:text-dark-primary transition-colors duration-state-change">Blood Banks</a>
+        <a href="../blood360_nearby_hospitals/code.html" class="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant hover:text-light-primary dark:hover:text-dark-primary transition-colors duration-state-change">Hospitals</a>
+        <a href="../blood360_organize_a_donation_camp/code.html" class="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant hover:text-light-primary dark:hover:text-dark-primary transition-colors duration-state-change">Donation Camps</a>
+        <a href="#about" class="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant hover:text-light-primary dark:hover:text-dark-primary transition-colors duration-state-change">About Us</a>
+      </nav>
+
+      <div class="flex items-center gap-2.5 shrink-0">
+        <button id="theme-toggle" type="button" aria-label="Toggle dark mode" class="w-9 h-9 rounded-full bg-light-surface-container-low dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant text-light-on-surface dark:text-dark-on-surface flex items-center justify-center hover:bg-light-surface-container dark:hover:bg-dark-surface-container-high transition-colors duration-state-change">
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">dark_mode</span>
+        </button>
+        <a href="../blood360_login_role_portal/code.html" class="px-3.5 py-2 rounded-full font-body text-label-lg text-light-on-surface dark:text-dark-on-surface hover:bg-light-surface-container-low dark:hover:bg-dark-surface-container transition-colors duration-state-change">Login</a>
+        <a href="../blood360_create_account_registration/code.html" class="px-4 py-2 rounded-full font-body text-label-lg bg-light-surface-container-low dark:bg-dark-surface-container text-light-primary dark:text-dark-primary border border-light-outline-variant dark:border-dark-outline-variant hover:bg-light-surface-container transition-colors duration-state-change">Register</a>
+        <a href="../blood360_emergency_blood_request_form/code.html" class="inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-critical text-on-critical font-body text-label-lg shadow-sm hover:bg-light-primary transition-colors duration-state-change">
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">emergency</span>
+          <span data-design-text-token="label-lg">Emergency SOS</span>
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <main id="top" class="max-w-7xl mx-auto px-6 py-10 flex flex-col gap-16">
+
+    <!-- Hero Section -->
+    <section class="relative overflow-hidden rounded-xl bg-light-surface-container-low dark:bg-dark-surface-container-low border border-light-outline-variant dark:border-dark-outline-variant p-8 lg:p-12">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+        <div class="lg:col-span-7 flex flex-col gap-5">
+          <div class="inline-flex items-center gap-2 self-start px-3.5 py-1.5 rounded-full bg-light-surface-container-lowest dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant">
+            <span class="w-2 h-2 rounded-full bg-critical animate-pulse"></span>
+            <span data-design-text-token="label-sm" class="font-body text-label-sm text-light-primary dark:text-dark-primary">Centralized Blood Network</span>
+          </div>
+
+          <h1 data-design-text-token="display-lg" class="font-headline text-display-lg text-light-on-surface dark:text-dark-on-surface text-balance">
+            Every Drop Matters. Every Life Counts.
+          </h1>
+
+          <p data-design-text-token="body-lg" class="font-body text-body-lg text-light-on-surface-variant dark:text-dark-on-surface-variant max-w-prose text-pretty">
+            hemoLink connects voluntary blood donors, verified blood banks, hospitals, and families searching for blood through one intelligent, real-time healthcare platform.
+          </p>
+
+          <div class="flex flex-wrap items-center gap-3 pt-2">
+            <a href="../blood360_find_blood_search_filter_results_page/code.html" class="inline-flex items-center gap-2 px-6 py-3 rounded-full bg-light-primary dark:bg-dark-primary-container text-light-on-primary font-body text-label-lg shadow-sm hover:bg-light-primary-container transition-colors duration-state-change">
+              <span class="material-symbols-outlined text-title-md" aria-hidden="true">search</span>
+              <span data-design-text-token="label-lg">Find Blood Now</span>
+            </a>
+            <a href="../blood360_become_a_donor_registration_form/code.html" class="inline-flex items-center gap-2 px-6 py-3 rounded-full bg-light-surface-container-lowest dark:bg-dark-surface-container text-light-primary dark:text-dark-primary border border-light-outline-variant dark:border-dark-outline-variant font-body text-label-lg hover:bg-light-surface-container transition-colors duration-state-change">
+              <span class="material-symbols-outlined text-title-md" aria-hidden="true">volunteer_activism</span>
+              <span data-design-text-token="label-lg">Become a Donor</span>
+            </a>
+            <a href="../blood360_emergency_blood_request_form/code.html" class="inline-flex items-center gap-2 px-6 py-3 rounded-full bg-critical text-on-critical font-body text-label-lg shadow-sm hover:bg-light-primary transition-colors duration-state-change">
+              <span class="material-symbols-outlined text-title-md" aria-hidden="true">emergency</span>
+              <span data-design-text-token="label-lg">Emergency Blood Request</span>
+            </a>
+          </div>
+        </div>
+
+        <!-- Healthcare Heartbeat & Blood Drop Illustration -->
+        <div class="lg:col-span-5 flex items-center justify-center">
+          <div class="relative w-full max-w-sm rounded-xl bg-light-surface-container-lowest/90 dark:bg-dark-surface-container/90 backdrop-blur-md border border-light-outline-variant dark:border-dark-outline-variant p-6 shadow-sm flex flex-col gap-4">
+            <div class="flex items-center justify-between">
+              <span data-design-text-token="label-sm" class="font-body text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Live Network Readiness</span>
+              <span data-design-text-token="label-sm" class="px-2.5 py-0.5 rounded-full bg-light-surface-container dark:bg-dark-surface-container-high text-light-primary dark:text-dark-primary font-mono text-label-sm">API Ready</span>
+            </div>
+
+            <div class="flex items-center justify-center py-4">
+              <svg viewBox="0 0 220 120" class="w-full h-28" fill="none" aria-hidden="true">
+                <path d="M10 65 H55 L68 35 L82 92 L98 22 L112 78 L124 65 H210" stroke="#B91C1C" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"></path>
+                <g class="animate-drop" style="transform-box: fill-box; transform-origin: center;">
+                  <path d="M175 18 C175 18 190 36 190 45 C190 53.28 183.28 60 175 60 C166.72 60 160 53.28 160 45 C160 36 175 18 175 18 Z" fill="#93000B"></path>
+                </g>
+                <g class="animate-beat" style="transform-box: fill-box; transform-origin: center;">
+                  <circle cx="42" cy="34" r="14" fill="#FFE9E6" stroke="#B91C1C" stroke-width="2"></circle>
+                  <path d="M42 27 V41 M35 34 H49" stroke="#B91C1C" stroke-width="2.5" stroke-linecap="round"></path>
+                </g>
+              </svg>
+            </div>
+
+            <div class="grid grid-cols-2 gap-3">
+              <div class="rounded-md bg-light-surface-container-low dark:bg-dark-surface-container-low p-3 border border-light-outline-variant dark:border-dark-outline-variant">
+                <span data-design-text-token="label-sm" class="font-body text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant block">Response Mode</span>
+                <span data-design-text-token="title-md" class="font-body text-title-md text-light-on-surface dark:text-dark-on-surface">24/7 SOS Triage</span>
+              </div>
+              <div class="rounded-md bg-light-surface-container-low dark:bg-dark-surface-container-low p-3 border border-light-outline-variant dark:border-dark-outline-variant">
+                <span data-design-text-token="label-sm" class="font-body text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant block">Data Source</span>
+                <span data-design-text-token="title-md" class="font-body text-title-md text-light-on-surface dark:text-dark-on-surface">MySQL / Node API</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Interactive Statistics Dashboard -->
+    <section class="flex flex-col gap-6">
+      <div class="flex flex-wrap items-end justify-between gap-4">
+        <div>
+          <h2 data-design-text-token="headline-lg" class="font-headline text-headline-lg text-light-on-surface dark:text-dark-on-surface">Platform Statistics</h2>
+          <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant">Real-time metrics populate automatically once connected to the hemoLink backend.</p>
+        </div>
+        <span data-design-text-token="label-sm" class="px-3 py-1 rounded-full bg-light-surface-container dark:bg-dark-surface-container text-light-on-surface-variant dark:text-dark-on-surface-variant font-body text-label-sm border border-light-outline-variant dark:border-dark-outline-variant">Awaiting Database Sync</span>
+      </div>
+
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5 items-stretch">
+        <article class="rounded-lg bg-light-surface-container-lowest dark:bg-dark-surface-container-low border border-light-outline-variant dark:border-dark-outline-variant p-5 shadow-sm flex flex-col justify-between gap-3 h-full">
+          <div class="flex items-center justify-between">
+            <span data-design-text-token="title-md" class="font-body text-title-md text-light-on-surface dark:text-dark-on-surface">Total Registered Donors</span>
+            <span class="w-9 h-9 rounded-md bg-light-surface-container dark:bg-dark-surface-container text-light-primary dark:text-dark-primary flex items-center justify-center">
+              <span class="material-symbols-outlined" aria-hidden="true">volunteer_activism</span>
+            </span>
+          </div>
+          <p data-design-text-token="headline-lg" class="font-headline text-headline-lg text-light-on-surface dark:text-dark-on-surface tabular-nums">--</p>
+          <span data-design-text-token="label-sm" class="font-body text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Placeholder · Connect backend API</span>
+        </article>
+
+        <article class="rounded-lg bg-light-surface-container-lowest dark:bg-dark-surface-container-low border border-light-outline-variant dark:border-dark-outline-variant p-5 shadow-sm flex flex-col justify-between gap-3 h-full">
+          <div class="flex items-center justify-between">
+            <span data-design-text-token="title-md" class="font-body text-title-md text-light-on-surface dark:text-dark-on-surface">Registered Blood Banks</span>
+            <span class="w-9 h-9 rounded-md bg-light-surface-container dark:bg-dark-surface-container text-light-primary dark:text-dark-primary flex items-center justify-center">
+              <span class="material-symbols-outlined" aria-hidden="true">bloodtype</span>
+            </span>
+          </div>
+          <p data-design-text-token="headline-lg" class="font-headline text-headline-lg text-light-on-surface dark:text-dark-on-surface tabular-nums">--</p>
+          <span data-design-text-token="label-sm" class="font-body text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Placeholder · Connect backend API</span>
+        </article>
+
+        <article class="rounded-lg bg-light-surface-container-lowest dark:bg-dark-surface-container-low border border-light-outline-variant dark:border-dark-outline-variant p-5 shadow-sm flex flex-col justify-between gap-3 h-full">
+          <div class="flex items-center justify-between">
+            <span data-design-text-token="title-md" class="font-body text-title-md text-light-on-surface dark:text-dark-on-surface">Connected Hospitals</span>
+            <span class="w-9 h-9 rounded-md bg-light-surface-container dark:bg-dark-surface-container text-light-primary dark:text-dark-primary flex items-center justify-center">
+              <span class="material-symbols-outlined" aria-hidden="true">local_hospital</span>
+            </span>
+          </div>
+          <p data-design-text-token="headline-lg" class="font-headline text-headline-lg text-light-on-surface dark:text-dark-on-surface tabular-nums">--</p>
+          <span data-design-text-token="label-sm" class="font-body text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Placeholder · Connect backend API</span>
+        </article>
+
+        <article class="rounded-lg bg-light-surface-container-lowest dark:bg-dark-surface-container-low border border-light-outline-variant dark:border-dark-outline-variant p-5 shadow-sm flex flex-col justify-between gap-3 h-full">
+          <div class="flex items-center justify-between">
+            <span data-design-text-token="title-md" class="font-body text-title-md text-light-on-surface dark:text-dark-on-surface">Available Blood Units</span>
+            <span class="w-9 h-9 rounded-md bg-light-surface-container dark:bg-dark-surface-container text-light-primary dark:text-dark-primary flex items-center justify-center">
+              <span class="material-symbols-outlined" aria-hidden="true">inventory_2</span>
+            </span>
+          </div>
+          <p data-design-text-token="headline-lg" class="font-headline text-headline-lg text-light-on-surface dark:text-dark-on-surface tabular-nums">--</p>
+          <span data-design-text-token="label-sm" class="font-body text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Placeholder · Connect backend API</span>
+        </article>
+
+        <article class="rounded-lg bg-light-surface-container-lowest dark:bg-dark-surface-container-low border border-light-outline-variant dark:border-dark-outline-variant p-5 shadow-sm flex flex-col justify-between gap-3 h-full">
+          <div class="flex items-center justify-between">
+            <span data-design-text-token="title-md" class="font-body text-title-md text-light-on-surface dark:text-dark-on-surface">Active Blood Requests</span>
+            <span class="w-9 h-9 rounded-md bg-light-surface-container dark:bg-dark-surface-container text-light-primary dark:text-dark-primary flex items-center justify-center">
+              <span class="material-symbols-outlined" aria-hidden="true">notifications_active</span>
+            </span>
+          </div>
+          <p data-design-text-token="headline-lg" class="font-headline text-headline-lg text-light-on-surface dark:text-dark-on-surface tabular-nums">--</p>
+          <span data-design-text-token="label-sm" class="font-body text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Placeholder · Connect backend API</span>
+        </article>
+
+        <article class="rounded-lg bg-light-surface-container-lowest dark:bg-dark-surface-container-low border border-light-outline-variant dark:border-dark-outline-variant p-5 shadow-sm flex flex-col justify-between gap-3 h-full">
+          <div class="flex items-center justify-between">
+            <span data-design-text-token="title-md" class="font-body text-title-md text-light-on-surface dark:text-dark-on-surface">Fulfilled Blood Requests</span>
+            <span class="w-9 h-9 rounded-md bg-light-surface-container dark:bg-dark-surface-container text-light-primary dark:text-dark-primary flex items-center justify-center">
+              <span class="material-symbols-outlined" aria-hidden="true">verified</span>
+            </span>
+          </div>
+          <p data-design-text-token="headline-lg" class="font-headline text-headline-lg text-light-on-surface dark:text-dark-on-surface tabular-nums">--</p>
+          <span data-design-text-token="label-sm" class="font-body text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Placeholder · Connect backend API</span>
+        </article>
+      </div>
+    </section>
+
+    <!-- Blood Availability Dashboard (8 Blood Groups) -->
+    <section id="find-blood" class="flex flex-col gap-6">
+      <div class="flex flex-wrap items-end justify-between gap-4">
+        <div>
+          <h2 data-design-text-token="headline-lg" class="font-headline text-headline-lg text-light-on-surface dark:text-dark-on-surface">Blood Availability Dashboard</h2>
+          <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant">Select any blood group to filter verified blood banks and live stock levels.</p>
+        </div>
+        <div class="flex items-center gap-3">
+          <span class="inline-flex items-center gap-1.5 text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant"><span class="w-2.5 h-2.5 rounded-full bg-success"></span> Available</span>
+          <span class="inline-flex items-center gap-1.5 text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant"><span class="w-2.5 h-2.5 rounded-full bg-warning"></span> Low Stock</span>
+          <span class="inline-flex items-center gap-1.5 text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant"><span class="w-2.5 h-2.5 rounded-full bg-critical"></span> Critical</span>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5 items-stretch">
+        <!-- 8 Blood Group Cards -->
+        <article class="rounded-lg bg-light-surface-container-lowest dark:bg-dark-surface-container-low border border-light-outline-variant dark:border-dark-outline-variant p-5 shadow-sm flex flex-col justify-between gap-4 h-full">
+          <div class="flex items-center justify-between">
+            <span data-design-text-token="headline-md" class="font-headline text-headline-md text-light-primary dark:text-dark-primary">A+</span>
+            <span data-design-text-token="label-sm" class="px-2.5 py-1 rounded-full bg-light-surface-container dark:bg-dark-surface-container text-light-on-surface-variant dark:text-dark-on-surface-variant font-body text-label-sm">Pending Sync</span>
+          </div>
+          <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant">Available Units: <strong class="font-mono text-mono-md text-light-on-surface dark:text-dark-on-surface tabular-nums">--</strong></p>
+          <a href="../blood360_find_blood_search_filter_results_page/code.html?group=A%2B" class="w-full text-center py-2 px-4 rounded-full bg-light-surface-container-low dark:bg-dark-surface-container text-light-primary dark:text-dark-primary font-body text-label-lg hover:bg-light-surface-container transition-colors duration-state-change">View Details</a>
+        </article>
+
+        <article class="rounded-lg bg-light-surface-container-lowest dark:bg-dark-surface-container-low border border-light-outline-variant dark:border-dark-outline-variant p-5 shadow-sm flex flex-col justify-between gap-4 h-full">
+          <div class="flex items-center justify-between">
+            <span data-design-text-token="headline-md" class="font-headline text-headline-md text-light-primary dark:text-dark-primary">A-</span>
+            <span data-design-text-token="label-sm" class="px-2.5 py-1 rounded-full bg-light-surface-container dark:bg-dark-surface-container text-light-on-surface-variant dark:text-dark-on-surface-variant font-body text-label-sm">Pending Sync</span>
+          </div>
+          <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant">Available Units: <strong class="font-mono text-mono-md text-light-on-surface dark:text-dark-on-surface tabular-nums">--</strong></p>
+          <a href="../blood360_find_blood_search_filter_results_page/code.html?group=A-" class="w-full text-center py-2 px-4 rounded-full bg-light-surface-container-low dark:bg-dark-surface-container text-light-primary dark:text-dark-primary font-body text-label-lg hover:bg-light-surface-container transition-colors duration-state-change">View Details</a>
+        </article>
+
+        <article class="rounded-lg bg-light-surface-container-lowest dark:bg-dark-surface-container-low border border-light-outline-variant dark:border-dark-outline-variant p-5 shadow-sm flex flex-col justify-between gap-4 h-full">
+          <div class="flex items-center justify-between">
+            <span data-design-text-token="headline-md" class="font-headline text-headline-md text-light-primary dark:text-dark-primary">B+</span>
+            <span data-design-text-token="label-sm" class="px-2.5 py-1 rounded-full bg-light-surface-container dark:bg-dark-surface-container text-light-on-surface-variant dark:text-dark-on-surface-variant font-body text-label-sm">Pending Sync</span>
+          </div>
+          <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant">Available Units: <strong class="font-mono text-mono-md text-light-on-surface dark:text-dark-on-surface tabular-nums">--</strong></p>
+          <a href="../blood360_find_blood_search_filter_results_page/code.html?group=B%2B" class="w-full text-center py-2 px-4 rounded-full bg-light-surface-container-low dark:bg-dark-surface-container text-light-primary dark:text-dark-primary font-body text-label-lg hover:bg-light-surface-container transition-colors duration-state-change">View Details</a>
+        </article>
+
+        <article class="rounded-lg bg-light-surface-container-lowest dark:bg-dark-surface-container-low border border-light-outline-variant dark:border-dark-outline-variant p-5 shadow-sm flex flex-col justify-between gap-4 h-full">
+          <div class="flex items-center justify-between">
+            <span data-design-text-token="headline-md" class="font-headline text-headline-md text-light-primary dark:text-dark-primary">B-</span>
+            <span data-design-text-token="label-sm" class="px-2.5 py-1 rounded-full bg-light-surface-container dark:bg-dark-surface-container text-light-on-surface-variant dark:text-dark-on-surface-variant font-body text-label-sm">Pending Sync</span>
+          </div>
+          <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant">Available Units: <strong class="font-mono text-mono-md text-light-on-surface dark:text-dark-on-surface tabular-nums">--</strong></p>
+          <a href="../blood360_find_blood_search_filter_results_page/code.html?group=B-" class="w-full text-center py-2 px-4 rounded-full bg-light-surface-container-low dark:bg-dark-surface-container text-light-primary dark:text-dark-primary font-body text-label-lg hover:bg-light-surface-container transition-colors duration-state-change">View Details</a>
+        </article>
+
+        <article class="rounded-lg bg-light-surface-container-lowest dark:bg-dark-surface-container-low border border-light-outline-variant dark:border-dark-outline-variant p-5 shadow-sm flex flex-col justify-between gap-4 h-full">
+          <div class="flex items-center justify-between">
+            <span data-design-text-token="headline-md" class="font-headline text-headline-md text-light-primary dark:text-dark-primary">AB+</span>
+            <span data-design-text-token="label-sm" class="px-2.5 py-1 rounded-full bg-light-surface-container dark:bg-dark-surface-container text-light-on-surface-variant dark:text-dark-on-surface-variant font-body text-label-sm">Pending Sync</span>
+          </div>
+          <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant">Available Units: <strong class="font-mono text-mono-md text-light-on-surface dark:text-dark-on-surface tabular-nums">--</strong></p>
+          <a href="../blood360_find_blood_search_filter_results_page/code.html?group=AB%2B" class="w-full text-center py-2 px-4 rounded-full bg-light-surface-container-low dark:bg-dark-surface-container text-light-primary dark:text-dark-primary font-body text-label-lg hover:bg-light-surface-container transition-colors duration-state-change">View Details</a>
+        </article>
+
+        <article class="rounded-lg bg-light-surface-container-lowest dark:bg-dark-surface-container-low border border-light-outline-variant dark:border-dark-outline-variant p-5 shadow-sm flex flex-col justify-between gap-4 h-full">
+          <div class="flex items-center justify-between">
+            <span data-design-text-token="headline-md" class="font-headline text-headline-md text-light-primary dark:text-dark-primary">AB-</span>
+            <span data-design-text-token="label-sm" class="px-2.5 py-1 rounded-full bg-light-surface-container dark:bg-dark-surface-container text-light-on-surface-variant dark:text-dark-on-surface-variant font-body text-label-sm">Pending Sync</span>
+          </div>
+          <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant">Available Units: <strong class="font-mono text-mono-md text-light-on-surface dark:text-dark-on-surface tabular-nums">--</strong></p>
+          <a href="../blood360_find_blood_search_filter_results_page/code.html?group=AB-" class="w-full text-center py-2 px-4 rounded-full bg-light-surface-container-low dark:bg-dark-surface-container text-light-primary dark:text-dark-primary font-body text-label-lg hover:bg-light-surface-container transition-colors duration-state-change">View Details</a>
+        </article>
+
+        <article class="rounded-lg bg-light-surface-container-lowest dark:bg-dark-surface-container-low border border-light-outline-variant dark:border-dark-outline-variant p-5 shadow-sm flex flex-col justify-between gap-4 h-full">
+          <div class="flex items-center justify-between">
+            <span data-design-text-token="headline-md" class="font-headline text-headline-md text-light-primary dark:text-dark-primary">O+</span>
+            <span data-design-text-token="label-sm" class="px-2.5 py-1 rounded-full bg-light-surface-container dark:bg-dark-surface-container text-light-on-surface-variant dark:text-dark-on-surface-variant font-body text-label-sm">Pending Sync</span>
+          </div>
+          <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant">Available Units: <strong class="font-mono text-mono-md text-light-on-surface dark:text-dark-on-surface tabular-nums">--</strong></p>
+          <a href="../blood360_find_blood_search_filter_results_page/code.html?group=O%2B" class="w-full text-center py-2 px-4 rounded-full bg-light-surface-container-low dark:bg-dark-surface-container text-light-primary dark:text-dark-primary font-body text-label-lg hover:bg-light-surface-container transition-colors duration-state-change">View Details</a>
+        </article>
+
+        <article class="rounded-lg bg-light-surface-container-lowest dark:bg-dark-surface-container-low border border-light-outline-variant dark:border-dark-outline-variant p-5 shadow-sm flex flex-col justify-between gap-4 h-full">
+          <div class="flex items-center justify-between">
+            <span data-design-text-token="headline-md" class="font-headline text-headline-md text-light-primary dark:text-dark-primary">O-</span>
+            <span data-design-text-token="label-sm" class="px-2.5 py-1 rounded-full bg-light-surface-container dark:bg-dark-surface-container text-light-on-surface-variant dark:text-dark-on-surface-variant font-body text-label-sm">Pending Sync</span>
+          </div>
+          <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant">Available Units: <strong class="font-mono text-mono-md text-light-on-surface dark:text-dark-on-surface tabular-nums">--</strong></p>
+          <a href="../blood360_find_blood_search_filter_results_page/code.html?group=O-" class="w-full text-center py-2 px-4 rounded-full bg-light-surface-container-low dark:bg-dark-surface-container text-light-primary dark:text-dark-primary font-body text-label-lg hover:bg-light-surface-container transition-colors duration-state-change">View Details</a>
+        </article>
+      </div>
+    </section>
+
+    <!-- Quick Access Section -->
+    <section class="flex flex-col gap-6">
+      <div>
+        <h2 data-design-text-token="headline-lg" class="font-headline text-headline-lg text-light-on-surface dark:text-dark-on-surface">Quick Access</h2>
+        <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant">Direct pathways for donors, hospitals, blood banks, and emergency coordinators.</p>
+      </div>
+
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5 items-stretch">
+        <a href="../blood360_find_blood_search_filter_results_page/code.html" class="rounded-lg bg-light-surface-container-lowest dark:bg-dark-surface-container-low border border-light-outline-variant dark:border-dark-outline-variant p-5 shadow-sm hover:border-light-primary dark:hover:border-dark-primary transition-colors duration-state-change flex flex-col gap-2 h-full">
+          <span class="w-10 h-10 rounded-md bg-light-surface-container dark:bg-dark-surface-container text-light-primary dark:text-dark-primary flex items-center justify-center"><span class="material-symbols-outlined" aria-hidden="true">search</span></span>
+          <h3 data-design-text-token="title-md" class="font-body text-title-md text-light-on-surface dark:text-dark-on-surface">Find Blood</h3>
+          <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant">Search verified inventory by group, component, and distance.</p>
+        </a>
+
+        <a href="../blood360_find_donors_privacy_protected/code.html" class="rounded-lg bg-light-surface-container-lowest dark:bg-dark-surface-container-low border border-light-outline-variant dark:border-dark-outline-variant p-5 shadow-sm hover:border-light-primary dark:hover:border-dark-primary transition-colors duration-state-change flex flex-col gap-2 h-full">
+          <span class="w-10 h-10 rounded-md bg-light-surface-container dark:bg-dark-surface-container text-light-primary dark:text-dark-primary flex items-center justify-center"><span class="material-symbols-outlined" aria-hidden="true">group_search</span></span>
+          <h3 data-design-text-token="title-md" class="font-body text-title-md text-light-on-surface dark:text-dark-on-surface">Find a Donor</h3>
+          <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant">Send privacy-protected donation requests to eligible donors.</p>
+        </a>
+
+        <a href="../blood360_become_a_donor_registration_form/code.html" class="rounded-lg bg-light-surface-container-lowest dark:bg-dark-surface-container-low border border-light-outline-variant dark:border-dark-outline-variant p-5 shadow-sm hover:border-light-primary dark:hover:border-dark-primary transition-colors duration-state-change flex flex-col gap-2 h-full">
+          <span class="w-10 h-10 rounded-md bg-light-surface-container dark:bg-dark-surface-container text-light-primary dark:text-dark-primary flex items-center justify-center"><span class="material-symbols-outlined" aria-hidden="true">person_add</span></span>
+          <h3 data-design-text-token="title-md" class="font-body text-title-md text-light-on-surface dark:text-dark-on-surface">Register as a Donor</h3>
+          <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant">Complete a quick multi-step profile and get your Digital Donor Card.</p>
+        </a>
+
+        <a href="../blood360_nearby_blood_banks/code.html" class="rounded-lg bg-light-surface-container-lowest dark:bg-dark-surface-container-low border border-light-outline-variant dark:border-dark-outline-variant p-5 shadow-sm hover:border-light-primary dark:hover:border-dark-primary transition-colors duration-state-change flex flex-col gap-2 h-full">
+          <span class="w-10 h-10 rounded-md bg-light-surface-container dark:bg-dark-surface-container text-light-primary dark:text-dark-primary flex items-center justify-center"><span class="material-symbols-outlined" aria-hidden="true">location_on</span></span>
+          <h3 data-design-text-token="title-md" class="font-body text-title-md text-light-on-surface dark:text-dark-on-surface">Nearby Blood Banks</h3>
+          <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant">Locate licensed blood banks with map and stock views.</p>
+        </a>
+
+        <a href="../blood360_nearby_hospitals/code.html" class="rounded-lg bg-light-surface-container-lowest dark:bg-dark-surface-container-low border border-light-outline-variant dark:border-dark-outline-variant p-5 shadow-sm hover:border-light-primary dark:hover:border-dark-primary transition-colors duration-state-change flex flex-col gap-2 h-full">
+          <span class="w-10 h-10 rounded-md bg-light-surface-container dark:bg-dark-surface-container text-light-primary dark:text-dark-primary flex items-center justify-center"><span class="material-symbols-outlined" aria-hidden="true">local_hospital</span></span>
+          <h3 data-design-text-token="title-md" class="font-body text-title-md text-light-on-surface dark:text-dark-on-surface">Nearby Hospitals</h3>
+          <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant">Connect with hospital transfusion departments and emergency desks.</p>
+        </a>
+
+        <a href="../blood360_emergency_blood_request_form/code.html" class="rounded-lg bg-light-surface-container-lowest dark:bg-dark-surface-container-low border border-light-outline-variant dark:border-dark-outline-variant p-5 shadow-sm hover:border-light-primary dark:hover:border-dark-primary transition-colors duration-state-change flex flex-col gap-2 h-full">
+          <span class="w-10 h-10 rounded-md bg-light-surface-container dark:bg-dark-surface-container text-light-primary dark:text-dark-primary flex items-center justify-center"><span class="material-symbols-outlined" aria-hidden="true">emergency_share</span></span>
+          <h3 data-design-text-token="title-md" class="font-body text-title-md text-light-on-surface dark:text-dark-on-surface">Request Blood</h3>
+          <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant">Submit urgent or scheduled blood requests with tracking.</p>
+        </a>
+
+        <a href="../blood360_organize_a_donation_camp/code.html" class="rounded-lg bg-light-surface-container-lowest dark:bg-dark-surface-container-low border border-light-outline-variant dark:border-dark-outline-variant p-5 shadow-sm hover:border-light-primary dark:hover:border-dark-primary transition-colors duration-state-change flex flex-col gap-2 h-full">
+          <span class="w-10 h-10 rounded-md bg-light-surface-container dark:bg-dark-surface-container text-light-primary dark:text-dark-primary flex items-center justify-center"><span class="material-symbols-outlined" aria-hidden="true">event</span></span>
+          <h3 data-design-text-token="title-md" class="font-body text-title-md text-light-on-surface dark:text-dark-on-surface">Organize a Camp</h3>
+          <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant">Schedule community or campus blood donation drives.</p>
+        </a>
+
+        <a href="../blood360_check_donation_eligibility/code.html" class="rounded-lg bg-light-surface-container-lowest dark:bg-dark-surface-container-low border border-light-outline-variant dark:border-dark-outline-variant p-5 shadow-sm hover:border-light-primary dark:hover:border-dark-primary transition-colors duration-state-change flex flex-col gap-2 h-full">
+          <span class="w-10 h-10 rounded-md bg-light-surface-container dark:bg-dark-surface-container text-light-primary dark:text-dark-primary flex items-center justify-center"><span class="material-symbols-outlined" aria-hidden="true">fact_check</span></span>
+          <h3 data-design-text-token="title-md" class="font-body text-title-md text-light-on-surface dark:text-dark-on-surface">Check Eligibility</h3>
+          <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant">Review age, weight, and interval guidelines before donating.</p>
+        </a>
+      </div>
+    </section>
+
+  </main>
+
+  <footer id="about" class="mt-12 border-t border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-low dark:bg-dark-surface-container-low">
+    <div class="max-w-7xl mx-auto px-6 py-8 flex flex-wrap items-center justify-between gap-4">
+      <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant">
+        hemoLink — Centralized Blood Donation Platform. Educational compatibility tools do not replace clinical crossmatching.
+      </p>
+      <span data-design-text-token="label-sm" class="font-body text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">24/7 Emergency Helpline · 104 / 108</span>
+    </div>
+  </footer>
+
+  <script>
+    const btn = document.getElementById('theme-toggle');
+    if (btn) {
+      btn.addEventListener('click', () => {
+        document.documentElement.classList.toggle('dark');
+      });
+    }
+  </script>
+
+
+  <script src="../nav.js" defer></script>
+
+</body></html>

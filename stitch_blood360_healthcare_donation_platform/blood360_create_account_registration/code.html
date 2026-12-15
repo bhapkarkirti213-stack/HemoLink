@@ -1,0 +1,462 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>hemoLink — Create Account &amp; Registration</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'success': '#15803D',
+        'on-success': '#FFFFFF',
+        'warning': '#C2410C',
+        'on-warning': '#FFFFFF',
+        'critical': '#B91C1C',
+        'on-critical': '#FFFFFF',
+        'rose-tint': '#FFE9E6',
+        'light-primary': '#93000B',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#B91C1C',
+        'light-on-primary-container': '#FFFFFF',
+        'light-secondary': '#9F3F37',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#FFDAD6',
+        'light-on-secondary-container': '#410002',
+        'light-tertiary': '#00497F',
+        'light-on-tertiary': '#FFFFFF',
+        'light-tertiary-container': '#D2E4FF',
+        'light-on-tertiary-container': '#001C37',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FFDAD6',
+        'light-on-error-container': '#410002',
+        'light-background': '#FFF8F7',
+        'light-on-background': '#271816',
+        'light-surface': '#FFF8F7',
+        'light-surface-dim': '#F1D3D0',
+        'light-surface-bright': '#FFFFFF',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#FFF0EE',
+        'light-surface-container': '#FFE9E6',
+        'light-surface-container-high': '#FFE2DE',
+        'light-surface-container-highest': '#F9DCD8',
+        'light-on-surface': '#271816',
+        'light-surface-variant': '#FFDAD6',
+        'light-on-surface-variant': '#5B403D',
+        'light-outline': '#8F6F6C',
+        'light-outline-variant': '#E4BEB9',
+        'light-inverse-surface': '#3E2C2A',
+        'light-inverse-on-surface': '#FFEDEA',
+        'light-inverse-primary': '#FFB4AB',
+        'dark-primary': '#FFB4AB',
+        'dark-on-primary': '#690005',
+        'dark-primary-container': '#B91C1C',
+        'dark-on-primary-container': '#FFFFFF',
+        'dark-secondary': '#FFB4AB',
+        'dark-on-secondary': '#61110F',
+        'dark-secondary-container': '#802822',
+        'dark-on-secondary-container': '#FFDAD6',
+        'dark-tertiary': '#A0CAFF',
+        'dark-on-tertiary': '#003259',
+        'dark-tertiary-container': '#0061A6',
+        'dark-on-tertiary-container': '#D2E4FF',
+        'dark-error': '#FFB4AB',
+        'dark-on-error': '#690005',
+        'dark-error-container': '#93000A',
+        'dark-on-error-container': '#FFDAD6',
+        'dark-background': '#1E100E',
+        'dark-on-background': '#F9DCD8',
+        'dark-surface': '#1E100E',
+        'dark-surface-dim': '#180A09',
+        'dark-surface-bright': '#473532',
+        'dark-surface-container-lowest': '#180A09',
+        'dark-surface-container-low': '#271816',
+        'dark-surface-container': '#2C1C1A',
+        'dark-surface-container-high': '#372624',
+        'dark-surface-container-highest': '#43302E',
+        'dark-on-surface': '#F9DCD8',
+        'dark-surface-variant': '#5B403D',
+        'dark-on-surface-variant': '#E4BEB9',
+        'dark-outline': '#AB8985',
+        'dark-outline-variant': '#5B403D',
+        'dark-inverse-surface': '#F9DCD8',
+        'dark-inverse-on-surface': '#3E2C2A',
+        'dark-inverse-primary': '#B91C1C',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '10px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '64px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Alata"', 'sans-serif'],
+        'headline': ['"Alata"', 'sans-serif'],
+        'title': ['"Instrument Sans"', 'sans-serif'],
+        'body': ['"Instrument Sans"', 'sans-serif'],
+        'label': ['"Instrument Sans"', 'sans-serif'],
+        'mono': ['"Spline Sans Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['48px', { lineHeight: '56px', letterSpacing: '-0.5px', fontWeight: '400' }],
+        'display-lg-mobile': ['32px', { lineHeight: '40px', letterSpacing: '-0.25px', fontWeight: '400' }],
+        'headline-lg': ['32px', { lineHeight: '40px', letterSpacing: '-0.25px', fontWeight: '400' }],
+        'headline-md': ['24px', { lineHeight: '32px', letterSpacing: '0px', fontWeight: '400' }],
+        'title-lg': ['20px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '500' }],
+        'mono-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'surface-enter': '250ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Alata&amp;family=Instrument+Sans:wght@400;500;600;700&amp;family=Spline+Sans+Mono:wght@400;500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-light-surface dark:bg-dark-surface text-light-on-surface dark:text-dark-on-surface font-body min-h-[1024px] antialiased flex flex-col" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+  <!-- Sticky Glassmorphism Navigation Bar -->
+  <header class="sticky top-0 z-40 w-full bg-light-surface-container-lowest/85 dark:bg-dark-surface-container-low/85 backdrop-blur-md border-b border-light-outline-variant dark:border-dark-outline-variant">
+    <div class="max-w-7xl mx-auto px-6 h-16 flex items-center justify-between gap-4">
+      <a href="../blood360_home_main_dashboard/code.html" class="flex items-center gap-2.5 shrink-0">
+        <span class="w-9 h-9 rounded-md bg-light-primary dark:bg-dark-primary-container text-light-on-primary flex items-center justify-center shadow-sm">
+          <span class="material-symbols-outlined text-title-lg" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">water_drop</span>
+        </span>
+        <div class="flex flex-col">
+          <span data-design-text-token="title-md" class="font-headline text-title-md text-light-on-surface dark:text-dark-on-surface leading-none">hemoLink</span>
+          <span data-design-text-token="label-sm" class="font-body text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Every Drop Connects a Life</span>
+        </div>
+      </a>
+
+      <nav aria-label="Primary Navigation" class="hidden xl:flex items-center gap-5">
+        <a href="../blood360_home_main_dashboard/code.html" class="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant hover:text-light-primary dark:hover:text-dark-primary transition-colors duration-state-change">Home</a>
+        <a href="../blood360_find_blood_search_filter_results_page/code.html" class="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant hover:text-light-primary dark:hover:text-dark-primary transition-colors duration-state-change">Find Blood</a>
+        <a href="../blood360_find_donors_privacy_protected/code.html" class="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant hover:text-light-primary dark:hover:text-dark-primary transition-colors duration-state-change">Find Donors</a>
+        <a href="../blood360_nearby_blood_banks/code.html" class="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant hover:text-light-primary dark:hover:text-dark-primary transition-colors duration-state-change">Blood Banks</a>
+        <a href="../blood360_nearby_hospitals/code.html" class="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant hover:text-light-primary dark:hover:text-dark-primary transition-colors duration-state-change">Hospitals</a>
+        <a href="../blood360_organize_a_donation_camp/code.html" class="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant hover:text-light-primary dark:hover:text-dark-primary transition-colors duration-state-change">Donation Camps</a>
+        <a href="../blood360_home_main_dashboard/code.html#about" class="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant hover:text-light-primary dark:hover:text-dark-primary transition-colors duration-state-change">About Us</a>
+      </nav>
+
+      <div class="flex items-center gap-2.5 shrink-0">
+        <button id="theme-toggle" type="button" aria-label="Toggle dark mode" class="w-9 h-9 rounded-full bg-light-surface-container-low dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant text-light-on-surface dark:text-dark-on-surface flex items-center justify-center hover:bg-light-surface-container dark:hover:bg-dark-surface-container-high transition-colors duration-state-change">
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">dark_mode</span>
+        </button>
+        <a href="../blood360_login_role_portal/code.html" class="px-3.5 py-2 rounded-full font-body text-label-lg text-light-on-surface dark:text-dark-on-surface hover:bg-light-surface-container-low dark:hover:bg-dark-surface-container transition-colors duration-state-change">Login</a>
+        <a href="../blood360_create_account_registration/code.html" aria-current="page" class="px-4 py-2 rounded-full font-body text-label-lg bg-light-surface-container dark:bg-dark-surface-container-high text-light-primary dark:text-dark-primary border border-light-primary/30 dark:border-dark-primary/30 transition-colors duration-state-change">Register</a>
+        <a href="../blood360_emergency_blood_request_form/code.html" class="inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-critical text-on-critical font-body text-label-lg shadow-sm hover:bg-light-primary transition-colors duration-state-change">
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">emergency</span>
+          <span data-design-text-token="label-lg">Emergency SOS</span>
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <main class="flex-1 max-w-4xl w-full mx-auto px-6 py-10 flex flex-col gap-6">
+
+    <!-- Page Intro -->
+    <div class="flex flex-wrap items-end justify-between gap-4">
+      <div class="flex flex-col gap-2">
+        <div class="inline-flex items-center gap-2 self-start px-3 py-1 rounded-full bg-light-surface-container dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant">
+          <span class="material-symbols-outlined text-label-lg text-light-primary dark:text-dark-primary" aria-hidden="true">person_add</span>
+          <span data-design-text-token="label-sm" class="font-body text-label-sm text-light-primary dark:text-dark-primary">Join the hemoLink Network</span>
+        </div>
+        <h1 data-design-text-token="headline-lg" class="font-headline text-headline-lg text-light-on-surface dark:text-dark-on-surface">Create Your hemoLink Account</h1>
+        <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant max-w-prose">Select your role to tailor your registration fields and verification requirements.</p>
+      </div>
+      <a href="../blood360_login_role_portal/code.html" class="inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-light-surface-container-low dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant font-body text-label-lg text-light-on-surface dark:text-dark-on-surface hover:bg-light-surface-container transition-colors duration-state-change">
+        <span data-design-text-token="label-lg">Already registered? Sign in</span>
+      </a>
+    </div>
+
+    <!-- Registration Card -->
+    <section class="rounded-xl bg-light-surface-container-lowest dark:bg-dark-surface-container-low border border-light-outline-variant dark:border-dark-outline-variant p-8 shadow-sm flex flex-col gap-6">
+
+      <!-- Role Tabs -->
+      <div class="grid grid-cols-2 sm:grid-cols-4 gap-3" role="tablist" aria-label="Account role">
+        <button type="button" data-reg-role="donor" class="reg-role-btn py-3 px-4 rounded-lg bg-light-primary dark:bg-dark-primary-container text-light-on-primary font-body text-label-lg flex items-center justify-center gap-2 transition-colors duration-state-change">
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">volunteer_activism</span>
+          <span data-design-text-token="label-lg">Donor</span>
+        </button>
+        <button type="button" data-reg-role="hospital" class="reg-role-btn py-3 px-4 rounded-lg bg-light-surface-container-low dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant text-light-on-surface dark:text-dark-on-surface font-body text-label-lg flex items-center justify-center gap-2 hover:bg-light-surface-container transition-colors duration-state-change">
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">local_hospital</span>
+          <span data-design-text-token="label-lg">Hospital</span>
+        </button>
+        <button type="button" data-reg-role="blood_bank" class="reg-role-btn py-3 px-4 rounded-lg bg-light-surface-container-low dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant text-light-on-surface dark:text-dark-on-surface font-body text-label-lg flex items-center justify-center gap-2 hover:bg-light-surface-container transition-colors duration-state-change">
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">bloodtype</span>
+          <span data-design-text-token="label-lg">Blood Bank</span>
+        </button>
+        <button type="button" data-reg-role="patient" class="reg-role-btn py-3 px-4 rounded-lg bg-light-surface-container-low dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant text-light-on-surface dark:text-dark-on-surface font-body text-label-lg flex items-center justify-center gap-2 hover:bg-light-surface-container transition-colors duration-state-change">
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">favorite</span>
+          <span data-design-text-token="label-lg">Patient</span>
+        </button>
+      </div>
+
+      <div id="reg-feedback" hidden class="rounded-lg border p-4 flex items-start gap-3">
+        <span id="reg-feedback-icon" class="material-symbols-outlined text-title-md shrink-0" aria-hidden="true">info</span>
+        <div class="flex flex-col gap-0.5">
+          <span id="reg-feedback-title" data-design-text-token="label-lg" class="font-body text-label-lg"></span>
+          <span id="reg-feedback-body" data-design-text-token="body-md" class="font-body text-body-md"></span>
+        </div>
+      </div>
+
+      <form id="register-form" class="flex flex-col gap-5" novalidate>
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+          <div class="flex flex-col gap-1.5">
+            <label for="reg-name" class="font-body text-label-lg text-light-on-surface dark:text-dark-on-surface">
+              <span id="reg-name-label" data-design-text-token="label-lg">Full Name</span>
+            </label>
+            <input id="reg-name" type="text" required placeholder="Enter full name" class="w-full rounded-md border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface dark:bg-dark-surface px-4 py-3 font-body text-body-md text-light-on-surface dark:text-dark-on-surface focus:border-light-primary focus:ring-light-primary">
+          </div>
+
+          <div class="flex flex-col gap-1.5">
+            <label for="reg-phone" class="font-body text-label-lg text-light-on-surface dark:text-dark-on-surface">
+              <span data-design-text-token="label-lg">Phone Number</span>
+            </label>
+            <input id="reg-phone" type="tel" required placeholder="+91 98XXX XXXXX" class="w-full rounded-md border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface dark:bg-dark-surface px-4 py-3 font-mono text-body-md text-light-on-surface dark:text-dark-on-surface focus:border-light-primary focus:ring-light-primary">
+          </div>
+        </div>
+
+        <!-- Role-Specific Fields: Donor / Patient -->
+        <div id="group-clinical" class="grid grid-cols-1 md:grid-cols-2 gap-5">
+          <div class="flex flex-col gap-1.5">
+            <label for="reg-blood-group" class="font-body text-label-lg text-light-on-surface dark:text-dark-on-surface">
+              <span data-design-text-token="label-lg">Blood Group</span>
+            </label>
+            <select id="reg-blood-group" class="w-full rounded-md border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface dark:bg-dark-surface px-4 py-3 font-body text-body-md text-light-on-surface dark:text-dark-on-surface focus:border-light-primary focus:ring-light-primary">
+              <option value="O+">O+ (Universal Donor Red Cells)</option>
+              <option value="O-">O- (Universal Emergency)</option>
+              <option value="A+">A+</option>
+              <option value="A-">A-</option>
+              <option value="B+">B+</option>
+              <option value="B-">B-</option>
+              <option value="AB+">AB+</option>
+              <option value="AB-">AB-</option>
+            </select>
+          </div>
+
+          <div class="flex flex-col gap-1.5">
+            <label for="reg-city" class="font-body text-label-lg text-light-on-surface dark:text-dark-on-surface">
+              <span data-design-text-token="label-lg">City &amp; PIN Code</span>
+            </label>
+            <input id="reg-city" type="text" placeholder="e.g. Pune · 411001" class="w-full rounded-md border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface dark:bg-dark-surface px-4 py-3 font-body text-body-md text-light-on-surface dark:text-dark-on-surface focus:border-light-primary focus:ring-light-primary">
+          </div>
+        </div>
+
+        <!-- Role-Specific Fields: Hospital / Blood Bank -->
+        <div id="group-facility" hidden class="grid grid-cols-1 md:grid-cols-2 gap-5">
+          <div class="flex flex-col gap-1.5">
+            <label for="reg-license" class="font-body text-label-lg text-light-on-surface dark:text-dark-on-surface">
+              <span data-design-text-token="label-lg">Facility Registration / License ID</span>
+            </label>
+            <input id="reg-license" type="text" placeholder="e.g. SBTC-MH-2041" class="w-full rounded-md border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface dark:bg-dark-surface px-4 py-3 font-mono text-body-md text-light-on-surface dark:text-dark-on-surface focus:border-light-primary focus:ring-light-primary">
+          </div>
+
+          <div class="flex flex-col gap-1.5">
+            <label for="reg-facility-city" class="font-body text-label-lg text-light-on-surface dark:text-dark-on-surface">
+              <span data-design-text-token="label-lg">District &amp; Address</span>
+            </label>
+            <input id="reg-facility-city" type="text" placeholder="Street, District, PIN" class="w-full rounded-md border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface dark:bg-dark-surface px-4 py-3 font-body text-body-md text-light-on-surface dark:text-dark-on-surface focus:border-light-primary focus:ring-light-primary">
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-5">
+          <div class="flex flex-col gap-1.5">
+            <label for="reg-email" class="font-body text-label-lg text-light-on-surface dark:text-dark-on-surface">
+              <span data-design-text-token="label-lg">Email Address</span>
+            </label>
+            <input id="reg-email" type="email" required placeholder="you@domain.com" class="w-full rounded-md border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface dark:bg-dark-surface px-4 py-3 font-body text-body-md text-light-on-surface dark:text-dark-on-surface focus:border-light-primary focus:ring-light-primary">
+          </div>
+
+          <div class="flex flex-col gap-1.5">
+            <label for="reg-password" class="font-body text-label-lg text-light-on-surface dark:text-dark-on-surface">
+              <span data-design-text-token="label-lg">Create Password</span>
+            </label>
+            <div class="relative">
+              <input id="reg-password" type="password" required minlength="6" placeholder="Min. 6 characters" class="w-full rounded-md border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface dark:bg-dark-surface px-4 pr-10 py-3 font-body text-body-md text-light-on-surface dark:text-dark-on-surface focus:border-light-primary focus:ring-light-primary">
+              <button id="toggle-reg-password" type="button" aria-label="Toggle password visibility" class="absolute right-3 top-1/2 -translate-y-1/2 text-light-on-surface-variant dark:text-dark-on-surface-variant hover:text-light-primary">
+                <span id="reg-eye-icon" class="material-symbols-outlined text-title-md" aria-hidden="true">visibility</span>
+              </button>
+            </div>
+          </div>
+
+          <div class="flex flex-col gap-1.5">
+            <label for="reg-confirm" class="font-body text-label-lg text-light-on-surface dark:text-dark-on-surface">
+              <span data-design-text-token="label-lg">Confirm Password</span>
+            </label>
+            <input id="reg-confirm" type="password" required minlength="6" placeholder="Re-enter password" class="w-full rounded-md border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface dark:bg-dark-surface px-4 py-3 font-body text-body-md text-light-on-surface dark:text-dark-on-surface focus:border-light-primary focus:ring-light-primary">
+          </div>
+        </div>
+
+        <label class="inline-flex items-start gap-2.5 cursor-pointer">
+          <input id="reg-terms" type="checkbox" class="mt-1 rounded-sm border-light-outline-variant dark:border-dark-outline-variant text-light-primary focus:ring-light-primary">
+          <span data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant">
+            I confirm my registration details are accurate and consent to hemoLink privacy-protected emergency notifications.
+          </span>
+        </label>
+
+        <div class="flex flex-wrap items-center justify-between gap-4 pt-2">
+          <a href="../blood360_become_a_donor_registration_form/code.html" class="font-body text-label-lg text-light-primary dark:text-dark-primary hover:underline">
+            Prefer quick donor pledge without an account?
+          </a>
+          <button type="submit" class="px-8 py-3.5 rounded-full bg-light-primary dark:bg-dark-primary-container text-light-on-primary font-body text-label-lg shadow-sm hover:bg-light-primary-container transition-colors duration-state-change inline-flex items-center gap-2">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">how_to_reg</span>
+            <span data-design-text-token="label-lg">Create hemoLink Account</span>
+          </button>
+        </div>
+      </form>
+    </section>
+
+  </main>
+
+  <script>
+    (function () {
+      const root = document.documentElement;
+      const toggleBtn = document.getElementById('theme-toggle');
+      try {
+        if (localStorage.getItem('blood360-theme') === 'dark') {
+          root.classList.add('dark');
+        }
+      } catch (e) {}
+
+      if (toggleBtn) {
+        toggleBtn.addEventListener('click', function () {
+          root.classList.toggle('dark');
+          try {
+            localStorage.setItem('blood360-theme', root.classList.contains('dark') ? 'dark' : 'light');
+          } catch (e) {}
+        });
+      }
+
+      const roleButtons = document.querySelectorAll('.reg-role-btn');
+      const groupClinical = document.getElementById('group-clinical');
+      const groupFacility = document.getElementById('group-facility');
+      const nameLabel = document.getElementById('reg-name-label');
+      const nameInput = document.getElementById('reg-name');
+      let activeRole = 'donor';
+
+      roleButtons.forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          activeRole = btn.dataset.regRole || 'donor';
+          roleButtons.forEach(function (other) {
+            other.classList.remove('bg-light-primary', 'dark:bg-dark-primary-container', 'text-light-on-primary');
+            other.classList.add('bg-light-surface-container-low', 'dark:bg-dark-surface-container', 'border', 'border-light-outline-variant', 'dark:border-dark-outline-variant', 'text-light-on-surface', 'dark:text-dark-on-surface');
+          });
+          btn.classList.remove('bg-light-surface-container-low', 'dark:bg-dark-surface-container', 'border', 'border-light-outline-variant', 'dark:border-dark-outline-variant', 'text-light-on-surface', 'dark:text-dark-on-surface');
+          btn.classList.add('bg-light-primary', 'dark:bg-dark-primary-container', 'text-light-on-primary');
+
+          const isFacility = activeRole === 'hospital' || activeRole === 'blood_bank';
+          groupClinical.hidden = isFacility;
+          groupFacility.hidden = !isFacility;
+          nameLabel.textContent = isFacility ? (activeRole === 'hospital' ? 'Hospital Name' : 'Blood Bank Name') : 'Full Name';
+          nameInput.placeholder = isFacility ? 'Enter official facility name' : 'Enter full name';
+        });
+      });
+
+      const pwdInput = document.getElementById('reg-password');
+      const eyeIcon = document.getElementById('reg-eye-icon');
+      document.getElementById('toggle-reg-password').addEventListener('click', function () {
+        const isPwd = pwdInput.type === 'password';
+        pwdInput.type = isPwd ? 'text' : 'password';
+        eyeIcon.textContent = isPwd ? 'visibility_off' : 'visibility';
+      });
+
+      const feedback = document.getElementById('reg-feedback');
+      const feedbackIcon = document.getElementById('reg-feedback-icon');
+      const feedbackTitle = document.getElementById('reg-feedback-title');
+      const feedbackBody = document.getElementById('reg-feedback-body');
+
+      function showFeedback(type, title, body) {
+        feedback.hidden = false;
+        feedback.className = 'rounded-lg border p-4 flex items-start gap-3';
+        if (type === 'error') {
+          feedback.classList.add('bg-light-error-container', 'dark:bg-dark-error-container', 'border-light-error', 'text-light-on-error-container', 'dark:text-dark-on-error-container');
+          feedbackIcon.textContent = 'error';
+        } else {
+          feedback.classList.add('bg-light-surface-container', 'dark:bg-dark-surface-container', 'border-success', 'text-light-on-surface', 'dark:text-dark-on-surface');
+          feedbackIcon.textContent = 'check_circle';
+        }
+        feedbackTitle.textContent = title;
+        feedbackBody.textContent = body;
+      }
+
+      document.getElementById('register-form').addEventListener('submit', function (e) {
+        e.preventDefault();
+        const name = nameInput.value.trim();
+        const emailInput = document.getElementById('reg-email');
+        const email = emailInput.value.trim();
+        const pwd = pwdInput.value;
+        const confirm = document.getElementById('reg-confirm').value;
+        const agreed = document.getElementById('reg-terms').checked;
+
+        if (!name || !emailInput.validity.valid || pwd.length < 6) {
+          showFeedback('error', 'Complete required fields', 'Provide a name, valid email address, and a password of at least 6 characters.');
+          return;
+        }
+        const isFacility = activeRole === 'hospital' || activeRole === 'blood_bank';
+        const roleDetailsComplete = isFacility
+          ? document.getElementById('reg-license').value.trim() && document.getElementById('reg-facility-city').value.trim()
+          : document.getElementById('reg-blood-group').value && document.getElementById('reg-city').value.trim();
+        if (!roleDetailsComplete || !document.getElementById('reg-phone').value.trim()) {
+          showFeedback('error', 'Complete role details', 'Provide a phone number and all required details for the selected role.');
+          return;
+        }
+        if (pwd !== confirm) {
+          showFeedback('error', 'Passwords do not match', 'Make sure both password fields match before submitting.');
+          return;
+        }
+        if (!agreed) {
+          showFeedback('error', 'Confirmation required', 'Please accept the privacy-protected notification consent checkbox.');
+          return;
+        }
+        showFeedback('success', 'Opening frontend dashboard preview', 'Your details have not been saved and no account has been created. This preview does not authenticate you.');
+        window.Blood360Navigation.setRole(activeRole);
+        window.setTimeout(function () {
+          window.Blood360Navigation.navigateToDashboard(activeRole, true);
+        }, 900);
+      });
+    })();
+  </script>
+
+
+  <script src="../nav.js" defer></script>
+
+</body></html>
