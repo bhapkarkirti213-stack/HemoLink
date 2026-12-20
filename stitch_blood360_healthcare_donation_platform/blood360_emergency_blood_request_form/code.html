@@ -316,11 +316,29 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
         return;
       }
       err.hidden = true;
-      ok.hidden = false;
+      ok.hidden = true;
+      window.Blood360Api.createRequest({
+        patientInitials: patient,
+        bloodGroup: group,
+        component: document.getElementById('sos-component').value,
+        unitsRequired: Number(document.getElementById('sos-units').value),
+        hospitalName: hospital,
+        city: city,
+        clinicalNotes: document.getElementById('sos-notes').value.trim(),
+        urgency: 'emergency'
+      }).then((result) => {
+        ok.hidden = false;
+        ok.querySelector('p:last-child').textContent =
+          'Request #' + result.id + ' was submitted. This is demonstration triage only and is not an emergency dispatch service.';
+      }).catch((error) => {
+        err.hidden = false;
+        err.textContent = error.message;
+      });
     });
   </script>
 
 
+  <script src="../api.js" defer></script>
   <script src="../nav.js" defer></script>
 
 </body></html>

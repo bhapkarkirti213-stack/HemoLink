@@ -16,7 +16,8 @@
     donorDashboard: 'blood360_donor_dashboard',
     hospitalDashboard: 'blood360_hospital_dashboard',
     bloodBankDashboard: 'blood360_blood_bank_dashboard',
-    patientDashboard: 'blood360_patient_recipient_dashboard'
+    patientDashboard: 'blood360_patient_recipient_dashboard',
+    adminDashboard: 'blood360_admin_verification_dashboard'
   };
 
   const aliases = {
@@ -40,7 +41,8 @@
     donor: 'donorDashboard',
     hospital: 'hospitalDashboard',
     blood_bank: 'bloodBankDashboard',
-    patient: 'patientDashboard'
+    patient: 'patientDashboard',
+    admin: 'adminDashboard'
   };
   const roleKey = 'blood360-selected-role';
   let memoryRole = 'donor';
@@ -88,10 +90,7 @@
   function navigateToDashboard(role, preview) {
     const selectedRole = setRole(role);
     const destination = pageUrl(roleRoutes[selectedRole]);
-    if (preview) {
-      destination.searchParams.set('preview', '1');
-      destination.searchParams.set('role', selectedRole);
-    }
+    if (preview) destination.searchParams.set('role', selectedRole);
     window.location.assign(destination.href);
   }
 
@@ -196,17 +195,16 @@
   }
 
   function showPreviewNotice() {
+    const session = window.Blood360Api && window.Blood360Api.getSession();
     const params = new URLSearchParams(window.location.search);
-    if (params.get('preview') !== '1' || !document.querySelector('main')) return;
-    const wrapper = document.createElement('div');
-    wrapper.className = 'max-w-7xl mx-auto w-full px-6 pt-4';
-    wrapper.innerHTML = '<p class="rounded-lg border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-low dark:bg-dark-surface-container px-4 py-3 font-body text-body-md text-light-on-surface dark:text-dark-on-surface" role="status">Frontend preview only — no account has been authenticated and no data has been saved.</p>';
-    document.querySelector('main').parentNode.insertBefore(wrapper, document.querySelector('main'));
+    if (params.get('preview') === '1' && !session && document.querySelector('main')) {
+      window.location.href = '../blood360_login_role_portal/code.html';
+    }
   }
 
   function wireDirectorySearch() {
     const field = document.querySelector('input[type="search"]');
-    if (!field) return;
+    if (!field || field.closest('[data-directory-search="api"]')) return;
     const main = field.closest('main');
     const section = main && main.querySelector('section');
     const message = section && section.querySelector('p');

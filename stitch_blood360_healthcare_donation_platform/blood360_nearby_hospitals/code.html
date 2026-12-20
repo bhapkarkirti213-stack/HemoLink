@@ -195,21 +195,38 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
           <span data-design-text-token="label-sm">Back to Main Dashboard</span>
         </a>
         <h1 data-design-text-token="headline-lg" class="font-headline text-headline-lg">Nearby Hospitals</h1>
-        <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant">Connect with hospital transfusion departments and 24/7 emergency desks.</p>
+        <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant">Search directory listings and confirm current facility details directly.</p>
       </div>
-      <input type="search" placeholder="Search hospital name or city..." class="w-64 rounded-full border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-lowest dark:bg-dark-surface-container px-4 py-2 text-body-md">
     </div>
 
-    <section class="rounded-xl border border-dashed border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-low/70 dark:bg-dark-surface-container-low p-10 text-center flex flex-col items-center gap-3">
+    <form id="directory-search" data-directory-search="api" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3" role="search">
+      <input name="query" type="search" placeholder="Hospital name or address" aria-label="Search hospital name or address" class="rounded-full border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-lowest dark:bg-dark-surface-container px-4 py-2 text-body-md">
+      <input name="state" type="search" placeholder="State" aria-label="Filter by state" class="rounded-full border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-lowest dark:bg-dark-surface-container px-4 py-2 text-body-md">
+      <input name="district" type="search" placeholder="District" aria-label="Filter by district" class="rounded-full border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-lowest dark:bg-dark-surface-container px-4 py-2 text-body-md">
+      <input name="postalCode" type="search" inputmode="numeric" placeholder="PIN code" aria-label="Filter by PIN code" class="rounded-full border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-lowest dark:bg-dark-surface-container px-4 py-2 text-body-md">
+      <button type="submit" class="rounded-full bg-light-primary text-light-on-primary px-5 py-2 font-body text-label-lg">Search directory</button>
+    </form>
+
+    <p class="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant">
+      Directory listings are not independently verified. City/town values are absent from this source; filter by district or PIN code.
+    </p>
+
+    <section id="directory-results" aria-live="polite" aria-busy="true" class="rounded-xl border border-dashed border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-low/70 dark:bg-dark-surface-container-low p-10 text-center flex flex-col items-center gap-3">
       <span class="w-12 h-12 rounded-lg bg-light-surface-container-lowest dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant text-light-primary dark:text-dark-primary flex items-center justify-center shadow-sm">
         <span class="material-symbols-outlined text-headline-md" aria-hidden="true">local_hospital</span>
       </span>
-      <h2 data-design-text-token="headline-md" class="font-headline text-headline-md">Hospital Directory Ready for Backend Integration</h2>
+      <h2 data-design-text-token="headline-md" class="font-headline text-headline-md">Loading hospital directory…</h2>
       <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant max-w-lg">
-        Verified hospitals will load from your Node.js &amp; MySQL backend once registered and approved by hemoLink Admin.
+        Hospital records are directory listings, not verified hemoLink organizations.
       </p>
-      <a href="../blood360_emergency_blood_request_form/code.html" class="mt-2 px-5 py-2.5 rounded-full bg-critical text-on-critical font-body text-label-lg">Request Blood for a Hospital</a>
     </section>
+    <div id="directory-pagination" class="hidden flex-wrap items-center justify-between gap-3">
+      <p id="directory-count" class="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant"></p>
+      <div class="flex gap-2">
+        <button type="button" data-page="previous" class="rounded-full border border-light-outline-variant dark:border-dark-outline-variant px-4 py-2 font-body text-label-lg disabled:opacity-50">Previous</button>
+        <button type="button" data-page="next" class="rounded-full border border-light-outline-variant dark:border-dark-outline-variant px-4 py-2 font-body text-label-lg disabled:opacity-50">Next</button>
+      </div>
+    </div>
   </main>
 
   <footer class="mt-auto border-t border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-low dark:bg-dark-surface-container-low">
@@ -219,9 +236,99 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
     </div>
   </footer>
 
+  <script src="../api.js"></script>
   <script>
     const themeBtn = document.getElementById('theme-toggle');
     if (themeBtn) themeBtn.addEventListener('click', () => document.documentElement.classList.toggle('dark'));
+    const results = document.getElementById('directory-results');
+    const form = document.getElementById('directory-search');
+    const pagination = document.getElementById('directory-pagination');
+    const countLabel = document.getElementById('directory-count');
+    const pageSize = 24;
+    let offset = 0;
+    let searchTimer;
+    let requestId = 0;
+
+    function sourceLabel(sourceInfo) {
+      const dataset = sourceInfo.dataset === 'blood_bank_directory_2015' ? 'Blood bank directory' : 'Hospital directory';
+      return sourceInfo.sourceDate
+        ? `Source: ${dataset} · ${sourceInfo.sourceDate}${sourceInfo.historical ? ' (historical)' : ''}`
+        : `Source: ${dataset} · source date not provided`;
+    }
+
+    function loadHospitals() {
+      const currentRequest = ++requestId;
+      const filters = Object.fromEntries(new FormData(form).entries());
+      filters.limit = String(pageSize);
+      filters.offset = String(offset);
+      results.setAttribute('aria-busy', 'true');
+      window.Blood360Api.directoryHospitals(filters).then((result) => {
+        if (currentRequest !== requestId) return;
+        results.className = 'grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5';
+        results.replaceChildren();
+        if (!result.data.length) {
+          const empty = document.createElement('p');
+          empty.className = 'col-span-full rounded-xl border border-light-outline-variant p-6 font-body text-body-md';
+          empty.textContent = 'No hospitals match these filters.';
+          results.appendChild(empty);
+        }
+        result.data.forEach((hospital) => {
+          const article = document.createElement('article');
+          article.className = 'rounded-xl border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-lowest dark:bg-dark-surface-container-low p-5 flex flex-col gap-2';
+          const badge = document.createElement('span');
+          badge.className = 'self-start rounded-full bg-light-secondary-container dark:bg-dark-secondary-container px-3 py-1 font-body text-label-sm';
+          badge.textContent = 'Directory listing · not independently verified';
+          const title = document.createElement('h2');
+          title.className = 'font-headline text-title-lg';
+          title.textContent = hospital.name;
+          const address = document.createElement('p');
+          address.className = 'font-body text-body-md';
+          address.textContent = hospital.address || 'Address not provided';
+          const location = document.createElement('p');
+          location.className = 'font-body text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant';
+          location.textContent = [hospital.city, hospital.district, hospital.state, hospital.postalCode].filter(Boolean).join(' · ');
+          const source = document.createElement('p');
+          source.className = 'mt-2 border-t border-light-outline-variant dark:border-dark-outline-variant pt-2 font-body text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant';
+          source.textContent = sourceLabel(hospital.sourceInfo);
+          article.append(badge, title, address, location, source);
+          results.appendChild(article);
+        });
+        const total = result.pagination.total;
+        pagination.classList.toggle('hidden', total === 0);
+        pagination.classList.toggle('flex', total > 0);
+        countLabel.textContent = `Showing ${offset + 1}–${Math.min(offset + result.data.length, total)} of ${total} hospitals`;
+        pagination.querySelector('[data-page="previous"]').disabled = offset === 0;
+        pagination.querySelector('[data-page="next"]').disabled = offset + pageSize >= total;
+      }).catch((error) => {
+        if (currentRequest !== requestId) return;
+        results.className = 'rounded-xl border border-light-outline-variant p-6 font-body text-body-md';
+        results.textContent = error.message;
+        pagination.classList.add('hidden');
+      }).finally(() => {
+        if (currentRequest === requestId) results.removeAttribute('aria-busy');
+      });
+    }
+
+    form.addEventListener('submit', (event) => {
+      event.preventDefault();
+      window.clearTimeout(searchTimer);
+      offset = 0;
+      loadHospitals();
+    });
+    form.addEventListener('input', () => {
+      window.clearTimeout(searchTimer);
+      searchTimer = window.setTimeout(() => {
+        offset = 0;
+        loadHospitals();
+      }, 250);
+    });
+    pagination.addEventListener('click', (event) => {
+      const button = event.target.closest('[data-page]');
+      if (!button || button.disabled) return;
+      offset = button.dataset.page === 'next' ? offset + pageSize : Math.max(0, offset - pageSize);
+      loadHospitals();
+    });
+    loadHospitals();
   </script>
 
 

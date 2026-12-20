@@ -326,25 +326,28 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
         });
       });
 
-      let available = true;
       const availBtn = document.getElementById('availability-btn');
       const availLabel = document.getElementById('availability-label');
       availBtn.addEventListener('click', function () {
-        available = !available;
-        if (available) {
-          availBtn.classList.remove('bg-light-surface-container', 'text-light-primary');
-          availBtn.classList.add('bg-success', 'text-on-success');
-          availLabel.textContent = 'Available for Requests';
-        } else {
-          availBtn.classList.remove('bg-success', 'text-on-success');
-          availBtn.classList.add('bg-light-surface-container', 'text-light-primary');
-          availLabel.textContent = 'Availability Paused';
-        }
+        const available = availBtn.dataset.available !== 'true';
+        availBtn.disabled = true;
+        window.Blood360Api.updateDonorProfile({
+          availabilityStatus: available ? 'available' : 'unavailable'
+        }).then(function () {
+          availBtn.dataset.available = String(available);
+          availLabel.textContent = available ? 'Available for Requests' : 'Availability Paused';
+        }).catch(function (error) {
+          window.alert(error.message);
+        }).finally(function () {
+          availBtn.disabled = false;
+        });
       });
     })();
   </script>
 
 
+  <script src="../api.js" defer></script>
+  <script src="../dashboard.js" defer></script>
   <script src="../nav.js" defer></script>
 
 </body></html>

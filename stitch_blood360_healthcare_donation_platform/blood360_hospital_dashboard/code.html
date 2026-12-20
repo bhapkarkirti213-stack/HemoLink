@@ -347,18 +347,51 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
 
       document.getElementById('hosp-form').addEventListener('submit', function (e) {
         e.preventDefault();
-        const grp = document.getElementById('hosp-group').value;
-        const comp = document.getElementById('hosp-component').value;
-        const units = document.getElementById('hosp-units').value;
         const fb = document.getElementById('hosp-feedback');
-        fb.hidden = false;
-        document.getElementById('hosp-feedback-title').textContent = 'Hospital Request Validated';
-        document.getElementById('hosp-feedback-body').textContent = 'Ready to dispatch ' + units + ' unit(s) of ' + grp + ' (' + comp + ') once your Node.js / MySQL API is connected.';
+        const submit = this.querySelector('button[type="submit"]');
+        submit.disabled = true;
+        fb.hidden = true;
+        Promise.all([window.Blood360Api.me(), window.Blood360Api.dashboard()]).then(function (results) {
+          const user = results[0];
+          const dashboard = results[1];
+          const organization = dashboard.organization;
+          if (!organization || organization.verification_status !== 'verified') {
+            throw new Error('Hospital requests are available after organization verification.');
+          }
+          const urgencyValue = document.getElementById('hosp-urgency').value.toLowerCase();
+          return window.Blood360Api.createRequest({
+            patientInitials: 'P',
+            bloodGroup: document.getElementById('hosp-group').value,
+            component: document.getElementById('hosp-component').value,
+            unitsRequired: Number(document.getElementById('hosp-units').value),
+            hospitalName: organization.name || user.name,
+            city: organization.city,
+            clinicalNotes: document.getElementById('hosp-ward').value.trim(),
+            urgency: urgencyValue === 'emergency' ? 'emergency' : (urgencyValue === 'urgent' ? 'urgent' : 'routine')
+          });
+        }).then(function (result) {
+          fb.hidden = false;
+          fb.classList.remove('border-light-error');
+          fb.classList.add('border-success');
+          document.getElementById('hosp-feedback-title').textContent = 'Request submitted';
+          document.getElementById('hosp-feedback-body').textContent =
+            'Request #' + result.id + ' was saved. Matching blood banks were notified. Demonstration data is not confirmed availability.';
+        }).catch(function (error) {
+          fb.hidden = false;
+          fb.classList.remove('border-success');
+          fb.classList.add('border-light-error');
+          document.getElementById('hosp-feedback-title').textContent = 'Request not submitted';
+          document.getElementById('hosp-feedback-body').textContent = error.message;
+        }).finally(function () {
+          submit.disabled = false;
+        });
       });
     })();
   </script>
 
 
+  <script src="../api.js" defer></script>
+  <script src="../dashboard.js" defer></script>
   <script src="../nav.js" defer></script>
 
 </body></html>

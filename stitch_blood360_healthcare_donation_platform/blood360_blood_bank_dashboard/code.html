@@ -219,9 +219,9 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
         <div class="rounded-xl bg-light-surface-container-lowest dark:bg-dark-surface-container-low border border-light-outline-variant dark:border-dark-outline-variant p-6 flex flex-wrap items-center justify-between gap-4">
           <div>
             <h1 data-design-text-token="headline-lg" class="font-headline text-headline-lg text-light-on-surface dark:text-dark-on-surface">Blood Bank Inventory</h1>
-            <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant">Live component stock levels across all eight blood groups (awaiting MySQL sync).</p>
+            <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant">Live component stock from the local SQLite database. Synthetic stock must be confirmed by qualified staff.</p>
           </div>
-          <span data-design-text-token="label-sm" class="px-3 py-1 rounded-full bg-light-surface-container dark:bg-dark-surface-container text-light-on-surface-variant dark:text-dark-on-surface-variant font-mono text-label-sm border border-light-outline-variant dark:border-dark-outline-variant">Awaiting Database Sync</span>
+          <span data-design-text-token="label-sm" class="px-3 py-1 rounded-full bg-light-surface-container dark:bg-dark-surface-container text-light-on-surface-variant dark:text-dark-on-surface-variant font-mono text-label-sm border border-light-outline-variant dark:border-dark-outline-variant">SQLite Database</span>
         </div>
 
         <div class="grid grid-cols-2 sm:grid-cols-4 gap-4 items-stretch">
@@ -319,6 +319,17 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
             </div>
           </div>
 
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+            <label class="flex flex-col gap-1.5">
+              <span class="font-body text-label-lg">Batch Number</span>
+              <input id="bb-batch" type="text" required maxlength="100" class="rounded-md border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface dark:bg-dark-surface px-4 py-3 font-mono text-body-md">
+            </label>
+            <label class="flex flex-col gap-1.5">
+              <span class="font-body text-label-lg">Expiry Date</span>
+              <input id="bb-expiry" type="date" required class="rounded-md border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface dark:bg-dark-surface px-4 py-3 font-body text-body-md">
+            </label>
+          </div>
+
           <button type="submit" class="self-start px-7 py-3 rounded-full bg-light-primary dark:bg-dark-primary-container text-light-on-primary font-body text-label-lg shadow-sm hover:bg-light-primary-container transition-colors duration-state-change inline-flex items-center gap-2">
             <span class="material-symbols-outlined text-title-md" aria-hidden="true">save</span>
             <span data-design-text-token="label-lg">Save Stock Entry</span>
@@ -378,16 +389,40 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
         e.preventDefault();
         const grp = document.getElementById('bb-group').value;
         const comp = document.getElementById('bb-component').value;
-        const units = document.getElementById('bb-units').value;
         const fb = document.getElementById('bb-feedback');
-        fb.hidden = false;
-        document.getElementById('bb-feedback-title').textContent = 'Stock Entry Validated';
-        document.getElementById('bb-feedback-body').textContent = 'Ready to record ' + units + ' unit(s) of ' + grp + ' (' + comp + ') once your MySQL inventory API is connected.';
+        const submit = this.querySelector('button[type="submit"]');
+        submit.disabled = true;
+        fb.hidden = true;
+        window.Blood360Api.saveInventory({
+          bloodGroup: grp,
+          component: comp,
+          unitsAvailable: Number(document.getElementById('bb-units').value),
+          batchNumber: document.getElementById('bb-batch').value.trim(),
+          expiryDate: document.getElementById('bb-expiry').value
+        }).then(function (result) {
+          fb.hidden = false;
+          fb.classList.remove('border-light-error');
+          fb.classList.add('border-success');
+          document.getElementById('bb-feedback-title').textContent = 'Stock entry saved';
+          document.getElementById('bb-feedback-body').textContent =
+            'Inventory record #' + result.id + ' was stored in SQLite. Availability is demonstration data until confirmed.';
+          document.getElementById('bb-form').reset();
+        }).catch(function (error) {
+          fb.hidden = false;
+          fb.classList.remove('border-success');
+          fb.classList.add('border-light-error');
+          document.getElementById('bb-feedback-title').textContent = 'Stock entry failed';
+          document.getElementById('bb-feedback-body').textContent = error.message;
+        }).finally(function () {
+          submit.disabled = false;
+        });
       });
     })();
   </script>
 
 
+  <script src="../api.js" defer></script>
+  <script src="../dashboard.js" defer></script>
   <script src="../nav.js" defer></script>
 
 </body></html>

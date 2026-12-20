@@ -247,11 +247,31 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
     if (themeBtn) themeBtn.addEventListener('click', () => document.documentElement.classList.toggle('dark'));
     document.getElementById('camp-form').addEventListener('submit', (e) => {
       e.preventDefault();
-      document.getElementById('camp-success').hidden = false;
+      const fields = document.querySelectorAll('#camp-form input');
+      if (!window.Blood360Api.getSession()) {
+        document.getElementById('camp-success').hidden = false;
+        document.getElementById('camp-success').querySelector('p:last-child').textContent =
+          'Sign in as a hospital or blood-bank account before submitting a camp proposal.';
+        return;
+      }
+      window.Blood360Api.createCamp({
+        organizationName: fields[0].value.trim(),
+        coordinatorEmail: fields[1].value.trim(),
+        city: fields[2].value.trim(),
+        campDate: fields[3].value
+      }).then((result) => {
+        document.getElementById('camp-success').hidden = false;
+        document.getElementById('camp-success').querySelector('p:last-child').textContent =
+          'Camp proposal #' + result.id + ' saved with status ' + result.status + '.';
+      }).catch((error) => {
+        document.getElementById('camp-success').hidden = false;
+        document.getElementById('camp-success').querySelector('p:last-child').textContent = error.message;
+      });
     });
   </script>
 
 
+  <script src="../api.js" defer></script>
   <script src="../nav.js" defer></script>
 
 </body></html>

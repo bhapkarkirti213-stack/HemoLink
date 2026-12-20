@@ -373,7 +373,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
         ['Sort', document.getElementById('filter-sort').selectedOptions[0].textContent],
         ['Verified only', document.getElementById('filter-verified').checked ? 'Yes' : 'No']
       ];
-      summaryEl.textContent = 'Filters: ' + filters.map(([label, value]) => label + ': ' + value).join(' · ') + '. Live inventory is unavailable until the backend API is connected.';
+      summaryEl.textContent = 'Filters: ' + filters.map(([label, value]) => label + ': ' + value).join(' · ') + '. Search results are fictional demonstration inventory, not confirmed availability.';
     }
 
     function updateQuery() {
@@ -413,10 +413,92 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
     });
     updateSummary();
 
+    let searchOffset = 0;
+    let activeFilters = null;
+    function renderInventory(result, append) {
+      const cardRes = document.getElementById('card-results');
+      if (!append) cardRes.replaceChildren();
+      if (!result.data.length && !append) {
+        const heading = document.createElement('h2');
+        heading.className = 'font-headline text-headline-md';
+        heading.textContent = 'No Demonstration Inventory Found';
+        const message = document.createElement('p');
+        message.className = 'font-body text-body-md';
+        message.textContent = 'Try widening the location or reducing the minimum units.';
+        cardRes.append(heading, message);
+        return;
+      }
+      result.data.forEach((item) => {
+        const article = document.createElement('article');
+        article.className = 'rounded-lg border border-light-outline-variant p-5 text-left flex flex-col gap-2';
+        const heading = document.createElement('h2');
+        heading.className = 'font-headline text-title-lg';
+        heading.textContent = item.bloodBankName;
+        const details = document.createElement('p');
+        details.className = 'font-body text-body-md';
+        details.textContent = `${item.bloodGroup} · ${item.component} · ${item.unitsAvailable} available unit(s)`;
+        const location = document.createElement('p');
+        location.className = 'font-body text-body-sm';
+        location.textContent = `${item.city}, ${item.district || ''} · ${item.verificationStatus}`;
+        const warning = document.createElement('p');
+        warning.className = 'font-body text-label-sm';
+        warning.textContent = 'Fictional demonstration inventory — confirm availability with qualified blood-bank staff.';
+        article.append(heading, details, location, warning);
+        cardRes.appendChild(article);
+      });
+      cardRes.classList.add('grid', 'grid-cols-1', 'md:grid-cols-2', 'gap-4');
+      cardRes.setAttribute('aria-busy', 'false');
+      const oldMore = cardRes.querySelector('[data-load-more]');
+      if (oldMore) oldMore.remove();
+      if (result.data.length === result.pagination.limit) {
+        const more = document.createElement('button');
+        more.type = 'button';
+        more.dataset.loadMore = 'true';
+        more.className = 'rounded-full border border-light-outline-variant px-5 py-2.5 font-body text-label-lg';
+        more.textContent = 'Load more';
+        more.addEventListener('click', () => searchInventory(true));
+        cardRes.appendChild(more);
+      }
+    }
+    function searchInventory(append) {
+      if (!append) searchOffset = 0;
+      else searchOffset += 20;
+      const requestFilters = Object.assign({}, activeFilters, { offset: searchOffset, limit: 20 });
+      const cardRes = document.getElementById('card-results');
+      cardRes.setAttribute('aria-busy', 'true');
+      window.Blood360Api.searchInventory(requestFilters).then((result) => {
+        renderInventory(result, append);
+      }).catch((error) => {
+        cardRes.replaceChildren();
+        const message = document.createElement('p');
+        message.className = 'font-body text-body-md text-critical';
+        message.textContent = error.message || 'Inventory search failed.';
+        cardRes.appendChild(message);
+      }).finally(() => {
+        cardRes.setAttribute('aria-busy', 'false');
+      });
+    }
+
     document.getElementById('find-blood-form').addEventListener('submit', (e) => {
       e.preventDefault();
       updateQuery();
       updateSummary();
+      const cardRes = document.getElementById('card-results');
+      cardRes.classList.remove('grid', 'grid-cols-1', 'md:grid-cols-2', 'gap-4');
+      cardRes.textContent = 'Searching demonstration inventory...';
+      activeFilters = {
+        bloodGroup: document.getElementById('filter-group').value || null,
+        component: document.getElementById('filter-component').value || null,
+        state: document.getElementById('filter-state').value.trim() || null,
+        district: document.getElementById('filter-district').value.trim() || null,
+        city: document.getElementById('filter-city').value.trim() || null,
+        postalCode: document.getElementById('filter-pin').value.trim() || null,
+        radiusKm: Number(document.getElementById('filter-radius').value),
+        minimumUnits: Number(document.getElementById('filter-units').value),
+        sort: document.getElementById('filter-sort').value,
+        verifiedOnly: true
+      };
+      searchInventory(false);
     });
 
     document.getElementById('btn-reset').addEventListener('click', () => {
@@ -446,6 +528,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
   </script>
 
 
+  <script src="../api.js" defer></script>
   <script src="../nav.js" defer></script>
 
 </body></html>

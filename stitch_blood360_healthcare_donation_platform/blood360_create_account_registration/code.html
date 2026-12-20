@@ -311,7 +311,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
               <span data-design-text-token="label-lg">Create Password</span>
             </label>
             <div class="relative">
-              <input id="reg-password" type="password" required minlength="6" placeholder="Min. 6 characters" class="w-full rounded-md border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface dark:bg-dark-surface px-4 pr-10 py-3 font-body text-body-md text-light-on-surface dark:text-dark-on-surface focus:border-light-primary focus:ring-light-primary">
+              <input id="reg-password" type="password" required minlength="8" placeholder="Min. 8 characters" class="w-full rounded-md border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface dark:bg-dark-surface px-4 pr-10 py-3 font-body text-body-md text-light-on-surface dark:text-dark-on-surface focus:border-light-primary focus:ring-light-primary">
               <button id="toggle-reg-password" type="button" aria-label="Toggle password visibility" class="absolute right-3 top-1/2 -translate-y-1/2 text-light-on-surface-variant dark:text-dark-on-surface-variant hover:text-light-primary">
                 <span id="reg-eye-icon" class="material-symbols-outlined text-title-md" aria-hidden="true">visibility</span>
               </button>
@@ -322,7 +322,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
             <label for="reg-confirm" class="font-body text-label-lg text-light-on-surface dark:text-dark-on-surface">
               <span data-design-text-token="label-lg">Confirm Password</span>
             </label>
-            <input id="reg-confirm" type="password" required minlength="6" placeholder="Re-enter password" class="w-full rounded-md border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface dark:bg-dark-surface px-4 py-3 font-body text-body-md text-light-on-surface dark:text-dark-on-surface focus:border-light-primary focus:ring-light-primary">
+            <input id="reg-confirm" type="password" required minlength="8" placeholder="Re-enter password" class="w-full rounded-md border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface dark:bg-dark-surface px-4 py-3 font-body text-body-md text-light-on-surface dark:text-dark-on-surface focus:border-light-primary focus:ring-light-primary">
           </div>
         </div>
 
@@ -427,8 +427,8 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
         const confirm = document.getElementById('reg-confirm').value;
         const agreed = document.getElementById('reg-terms').checked;
 
-        if (!name || !emailInput.validity.valid || pwd.length < 6) {
-          showFeedback('error', 'Complete required fields', 'Provide a name, valid email address, and a password of at least 6 characters.');
+        if (!name || !emailInput.validity.valid || pwd.length < 8) {
+          showFeedback('error', 'Complete required fields', 'Provide a name, valid email address, and a password of at least 8 characters.');
           return;
         }
         const isFacility = activeRole === 'hospital' || activeRole === 'blood_bank';
@@ -447,16 +447,34 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
           showFeedback('error', 'Confirmation required', 'Please accept the privacy-protected notification consent checkbox.');
           return;
         }
-        showFeedback('success', 'Opening frontend dashboard preview', 'Your details have not been saved and no account has been created. This preview does not authenticate you.');
-        window.Blood360Navigation.setRole(activeRole);
-        window.setTimeout(function () {
-          window.Blood360Navigation.navigateToDashboard(activeRole, true);
-        }, 900);
+        const licenseNumber = document.getElementById('reg-license').value.trim();
+        const facilityAddress = document.getElementById('reg-facility-city').value.trim();
+        const cityAndPin = document.getElementById('reg-city').value.trim();
+        showFeedback('info', 'Creating account', 'Saving your account securely...');
+        window.Blood360Api.register({
+          name: name,
+          email: email,
+          password: pwd,
+          phone: document.getElementById('reg-phone').value.trim(),
+          role: activeRole,
+          bloodGroup: document.getElementById('reg-blood-group').value,
+          city: cityAndPin,
+          district: cityAndPin,
+          licenseNumber: licenseNumber,
+          address: facilityAddress,
+          consentToContact: activeRole === 'donor' && agreed
+        }).then(function () {
+          showFeedback('success', 'Account created', 'Sign in with your email and password.');
+          window.setTimeout(function () { window.location.href = '../blood360_login_role_portal/code.html'; }, 700);
+        }).catch(function (error) {
+          showFeedback('error', 'Unable to create account', error.message);
+        });
       });
     })();
   </script>
 
 
+  <script src="../api.js" defer></script>
   <script src="../nav.js" defer></script>
 
 </body></html>

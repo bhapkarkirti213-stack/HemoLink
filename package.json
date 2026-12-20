@@ -1,0 +1,40 @@
+{
+  "name": "hemolink-blood360",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Backend foundation for the Blood360 healthcare and blood donation platform",
+  "main": "backend/server.js",
+  "scripts": {
+    "start": "node backend/server.js",
+    "dev": "nodemon backend/server.js",
+    "db:init": "node backend/scripts/initDatabase.js",
+    "db:seed": "node backend/scripts/seedDatabase.js",
+    "db:check": "node backend/scripts/checkDatabase.js",
+    "db:admin": "node backend/scripts/createAdmin.js",
+    "import:dataset": "node backend/scripts/importDataset.js",
+    "import:directory": "node backend/scripts/importDirectory.js",
+    "test": "node --test",
+    "check": "node backend/scripts/checkSyntax.js"
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "dependencies": {
+    "bcryptjs": "^3.0.3",
+    "better-sqlite3": "^13.2.0",
+    "cookie-parser": "^1.4.7",
+    "cors": "^2.8.6",
+    "csv-parse": "^7.0.3",
+    "dotenv": "^18.0.10",
+    "exceljs": "^4.4.0",
+    "express": "^5.3.0",
+    "express-rate-limit": "^8.7.6",
+    "express-validator": "^7.3.2",
+    "helmet": "8.1.0",
+    "jsonwebtoken": "^9.0.3",
+    "mysql2": "^3.27.0"
+  },
+  "devDependencies": {
+    "nodemon": "3.1.11"
+  }
+}

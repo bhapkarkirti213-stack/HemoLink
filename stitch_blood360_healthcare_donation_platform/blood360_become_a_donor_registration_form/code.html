@@ -303,11 +303,29 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
         return;
       }
       err.hidden = true;
-      ok.hidden = false;
+      ok.hidden = true;
+      if (!window.Blood360Api.getSession()) {
+        err.hidden = false;
+        err.textContent = 'Create an account or sign in before saving a donor profile.';
+        return;
+      }
+      window.Blood360Api.createDonor({
+        bloodGroup: group,
+        age: Number(document.getElementById('donor-age').value),
+        city: city,
+        lastDonationDate: document.getElementById('donor-last-date').value,
+        consentToContact: document.getElementById('donor-consent').checked
+      }).then(() => {
+        ok.hidden = false;
+      }).catch((error) => {
+        err.hidden = false;
+        err.textContent = error.message;
+      });
     });
   </script>
 
 
+  <script src="../api.js" defer></script>
   <script src="../nav.js" defer></script>
 
 </body></html>

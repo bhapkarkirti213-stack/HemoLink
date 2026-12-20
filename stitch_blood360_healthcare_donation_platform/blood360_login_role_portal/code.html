@@ -250,6 +250,16 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
               <span data-design-text-token="label-sm" class="font-body text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Blood Search &amp; Request Status Tracking</span>
             </div>
           </button>
+
+          <button type="button" data-role="admin" data-role-title="Administrator Portal" data-role-desc="Review organizations and manage the local development application." class="role-option text-left rounded-lg bg-light-surface-container-lowest dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant p-4 flex items-start gap-3 hover:border-light-primary dark:hover:border-dark-primary transition-colors duration-state-change">
+            <span class="w-9 h-9 rounded-md bg-light-surface-container dark:bg-dark-surface-container-high text-light-primary dark:text-dark-primary flex items-center justify-center shrink-0">
+              <span class="material-symbols-outlined text-title-md" aria-hidden="true">admin_panel_settings</span>
+            </span>
+            <div class="flex flex-col gap-0.5">
+              <span data-design-text-token="title-md" class="font-body text-title-md text-light-on-surface dark:text-dark-on-surface">Administrator</span>
+              <span data-design-text-token="label-sm" class="font-body text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Local development account only</span>
+            </div>
+          </button>
         </div>
 
         <div class="rounded-lg bg-light-surface-container-lowest dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant p-4 flex items-center justify-between gap-3">
@@ -369,7 +379,8 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
         donor: '../blood360_donor_dashboard/code.html',
         hospital: '../blood360_hospital_dashboard/code.html',
         blood_bank: '../blood360_blood_bank_dashboard/code.html',
-        patient: '../blood360_patient_recipient_dashboard/code.html'
+        patient: '../blood360_patient_recipient_dashboard/code.html',
+        admin: '../blood360_admin_verification_dashboard/code.html'
       };
       let selectedRole = 'donor';
 
@@ -442,16 +453,31 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
           showFeedback('error', 'Check your credentials', 'Enter a valid email address and a password of at least 6 characters.');
           return;
         }
-        showFeedback('info', 'Opening frontend dashboard preview', 'Your credentials have not been verified. This preview does not authenticate you or access an account.');
-        window.Blood360Navigation.setRole(selectedRole);
-        window.setTimeout(function () {
-          window.Blood360Navigation.navigateToDashboard(selectedRole, true);
-        }, 900);
+        showFeedback('info', 'Signing in', 'Validating your account securely...');
+        window.Blood360Api.login({
+          email: email,
+          password: password,
+          rememberMe: document.querySelector('#login-form input[type="checkbox"]').checked
+        }).then(function (result) {
+          if (result.user.role !== selectedRole) {
+            showFeedback('error', 'Role mismatch', 'This account belongs to the ' + result.user.role + ' role.');
+            window.Blood360Api.logout();
+            return;
+          }
+          showFeedback('info', 'Login successful', 'Opening your authenticated dashboard.');
+          window.Blood360Navigation.setRole(result.user.role);
+          window.setTimeout(function () {
+            window.Blood360Navigation.navigateToDashboard(result.user.role, false);
+          }, 300);
+        }).catch(function (error) {
+          showFeedback('error', 'Unable to sign in', error.message);
+        });
       });
     })();
   </script>
 
 
+  <script src="../api.js" defer></script>
   <script src="../nav.js" defer></script>
 
 </body></html>

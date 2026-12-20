@@ -290,7 +290,16 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
   <script>
     const themeBtn = document.getElementById('theme-toggle');
     if (themeBtn) themeBtn.addEventListener('click', () => document.documentElement.classList.toggle('dark'));
-    document.getElementById('donor-search-form').addEventListener('submit', (e) => {
+    const donorForm = document.getElementById('donor-search-form');
+    const donorSummary = document.getElementById('donor-summary');
+    const donorSection = donorSummary.closest('section');
+    function safeText(tag, text, className) {
+      const element = document.createElement(tag);
+      element.textContent = text;
+      if (className) element.className = className;
+      return element;
+    }
+    donorForm.addEventListener('submit', (e) => {
       e.preventDefault();
       const filters = [
         ['Blood group', document.getElementById('d-group').value || 'Any'],
@@ -302,16 +311,63 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
         ['Available', document.getElementById('d-available').checked ? 'Yes' : 'No'],
         ['Emergency available', document.getElementById('d-emergency').checked ? 'Yes' : 'No']
       ];
-      document.getElementById('donor-summary').textContent = 'Filters: ' + filters.map(([label, value]) => label + ': ' + value).join(' · ') + '. Privacy-protected live results require the donor API.';
+      donorSummary.textContent = 'Searching consented, available donors...';
+      donorForm.querySelector('button[type="submit"]').disabled = true;
+      const age = document.getElementById('d-age').value.split('-').map(Number);
+      window.Blood360Api.searchDonors({
+        bloodGroup: document.getElementById('d-group').value || null,
+        ageMin: age[0] || null,
+        ageMax: age[1] || null,
+        city: document.getElementById('d-city').value.trim() || null,
+        district: document.getElementById('d-district').value.trim() || null,
+        eligibleOnly: document.getElementById('d-emergency').checked,
+        consentOnly: true,
+        limit: 50
+      }).then((result) => {
+        donorSection.querySelectorAll('[data-donor-results]').forEach((el) => el.remove());
+        const results = document.createElement('div');
+        results.dataset.donorResults = 'true';
+        results.className = 'grid grid-cols-1 md:grid-cols-2 gap-4 w-full';
+        donorSummary.textContent = result.data.length
+          ? `${result.data.length} privacy-protected donor(s) found. Contact details remain private.`
+          : 'No consented, available donors matched these filters.';
+        result.data.forEach((donor) => {
+          const item = document.createElement('article');
+          item.className = 'rounded-lg border border-light-outline-variant p-5 text-left flex flex-col gap-2';
+          item.append(
+            safeText('h3', `${donor.bloodGroup} donor`, 'font-headline text-title-lg'),
+            safeText('p', `${donor.ageRange} years · ${donor.city}${donor.district ? ', ' + donor.district : ''}`, 'font-body text-body-md'),
+            safeText('p', `${donor.availabilityStatus} · ${donor.eligibilityStatus}`, 'font-body text-label-sm'),
+            safeText('p', 'Contact information is hidden. Eligibility requires professional confirmation.', 'font-body text-label-sm')
+          );
+          const account = window.Blood360Api.getSession();
+          if (account && ['hospital', 'blood_bank', 'admin'].includes(account.role)) {
+            const invite = safeText('button', 'Send donation invitation', 'self-start rounded-full bg-light-primary px-4 py-2 text-light-on-primary font-body text-label-lg');
+            invite.type = 'button';
+            invite.addEventListener('click', () => window.Blood360Api.inviteDonor(donor.id, {}).then(() => {
+              invite.textContent = 'Invitation sent';
+              invite.disabled = true;
+            }).catch((error) => { donorSummary.textContent = error.message; }));
+            item.appendChild(invite);
+          }
+          results.appendChild(item);
+        });
+        donorSection.appendChild(results);
+      }).catch((error) => {
+        donorSummary.textContent = error.message || 'Donor search failed.';
+      }).finally(() => {
+        donorForm.querySelector('button[type="submit"]').disabled = false;
+      });
     });
     document.getElementById('donor-search-form').addEventListener('reset', () => {
       window.setTimeout(() => {
-        document.getElementById('donor-summary').textContent = 'Privacy-protected donor cards (blood group, approximate area, availability, and Send Request action) will load once connected to your Node.js & MySQL donor records.';
+        donorSummary.textContent = 'Search live demonstration donor records. Phone, exact address and medical history are not shown.';
       }, 0);
     });
   </script>
 
 
+  <script src="../api.js" defer></script>
   <script src="../nav.js" defer></script>
 
 </body></html>
